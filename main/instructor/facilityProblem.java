@@ -23,7 +23,7 @@ public class facilityProblem {
         }
         return totalA;
     }
-
+    
     // HELPER METHOD : Room that is the same with the instructor specialty
     public static String getRoomIdBySpecialty(String specialty) {
         if (specialty == null) {
@@ -62,16 +62,21 @@ public class facilityProblem {
 
         int roomAffected = 0; // A room problem always has "0" affected
 
+        if (equipmentId == null || equipmentId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Please select an equipment.");
+        }
+        
         if (!"-".equals(equipmentId)) {
             int roomQty = -1;
             for (roomEquipment re : roomEquipment.getRoomsForEquipment(equipmentId)) {
                 if (re.getRoomId().equals(roomId)) {
                     roomQty = re.getQty();
+                    break;
                 }
             }
-
-            if (roomQty < 0) {
-                throw new IllegalArgumentException("This equipment is not in the room.");
+            
+            if (roomQty == -1) {
+                throw new IllegalArgumentException("This equipment is not in that room.");
             }
             if (affected < 1) {
                 throw new IllegalArgumentException("Affected quantity must be at least 1.");
@@ -159,6 +164,10 @@ public class facilityProblem {
             }
             
             int roomQty = findRoomQty(old.getRoomId(), old.getEquipmentId());
+            
+            if (roomQty == -1) {
+                throw new IllegalArgumentException("This equipment is not in the room.");
+            }
         
             if (newAffected + findAffected(old.getRoomId(), old.getEquipmentId(), issueId) > roomQty) {
                 throw new IllegalArgumentException("Affected quantity is more than the one in the room.");
