@@ -1,5 +1,3 @@
-package facility_officer;
-
 import Util.CRUD;
 import java.io.File;
 import java.time.LocalDate;
