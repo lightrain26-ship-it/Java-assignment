@@ -86,8 +86,8 @@ public class equipment {
     }
 
     public void setMinQty(int minQty) {
-        if(minQty < 0) {
-            throw new IllegalArgumentException("Minimum quantity cannot be negative");
+        if(minQty < 1) {
+            throw new IllegalArgumentException("Minimum quantity must be at least 1.");
         }
         this.minQty = minQty;
     }
@@ -142,16 +142,8 @@ public class equipment {
 
     //HELPER METHOD: Validation of the new equipment
     public static void validation(String id, String name, int totalQty, int minQty, String category, List<roomEquipment> assign) {
-        new equipment(id, name, totalQty, minQty, category); // checks name, category and negative numbers
-
-        if (totalQty < 1) {
-            throw new IllegalArgumentException("Total quantity must be 1 or more.");
-        }
-
-        if (minQty > totalQty) {
-            throw new IllegalArgumentException("Minimum quantity cannot be more than total quantity.");
-        }
-
+        new equipment(id, name, totalQty, minQty, category); // validate the equipment details using the constructor
+        
         if (assign == null || assign.isEmpty()) {
             throw new IllegalArgumentException("Assign the equipment to at least one room.");
         }
@@ -160,17 +152,33 @@ public class equipment {
         List<String> sRm = new ArrayList<>(); // rooms that have already been seen
 
         for (roomEquipment r : assign) {
+            if (r == null) {
+                throw new IllegalArgumentException("Invalid room assignment.");
+            }
+            if (r.getEquipmentId() == null || r.getEquipmentId().trim().isEmpty()) {
+                throw new IllegalArgumentException("Equipment ID in room assignment cannot be empty.");
+            }
+
+            // Check equipment ID
             if (!r.getEquipmentId().equals(id)) {
                 throw new IllegalArgumentException("The room row has the wrong equipment Id.");
             }
+            // Check quantity
+            if (r.getQty() < 1) {
+                throw new IllegalArgumentException("The room quantity must be 1 or more.");
+            }
+
+            // Check whether room ID matches the room name
+            String expectRoom = roomEquipment.getRoomIdByName(r.getRoomName().trim());
+            if (r.getRoomId() == null || expectRoom == null || !expectRoom.equals(r.getRoomId())) {
+                throw new IllegalArgumentException("Invalid room.");
+            }
+
+            // Check duplicate room
             if (sRm.contains(r.getRoomId())) {
                 throw new IllegalArgumentException("Each room can only be added once.");
             }
             sRm.add(r.getRoomId());
-
-            if (r.getQty() < 1) {
-                throw new IllegalArgumentException("Each room must have at least 1.");
-            }
 
             sum += r.getQty();
         }
@@ -203,19 +211,32 @@ public class equipment {
         roomEquipment.loadRoomEquipment();
         int total = roomEquipment.getTotalQty(equipmentId);
 
-        // find the old minimum quantity
-        int oldMin = -1;
-        for(equipment m : loadequipment()) {
+        // Find the existing equipment
+        equipment oldEquipment = null;
+
+        for (equipment m : loadequipment()) {
             if (m.getEquipmentId().equals(equipmentId)) {
-                oldMin = m.getMinQty();
+                oldEquipment = m;
+                break;
             }
         }
 
-        if (newMinQty != oldMin && newMinQty > total) {
-            throw new IllegalArgumentException("Minimum quantity cannot be more than the total quantity.");
+        if (oldEquipment == null) {
+            throw new IllegalArgumentException("Equipment not found.");
         }
 
-        equipment updatedEquipment = new equipment(equipmentId, newName, total, newMinQty, newCategory);
+        // Validate the new equipment name
+        String validName = checkName(newName);
+
+        // Create an object to validate the new values
+        equipment updatedEquipment = new equipment(equipmentId, validName, total, newMinQty, newCategory);
+
+        // Check whether all the values changed or not
+        if (oldEquipment.getEquipmentName().equals(validName)
+            && oldEquipment.getMinQty() == newMinQty
+            && oldEquipment.getCategory().equals(newCategory)) {
+            throw new IllegalArgumentException("No changes were made to the equipment.");
+        }
 
         CRUD.updateRecord("Facilities Officers", ef, updatedEquipment.toRow());
         return updatedEquipment;

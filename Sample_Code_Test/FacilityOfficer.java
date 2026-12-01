@@ -11,8 +11,7 @@ public class FacilityOfficer extends User {
 
     private String role;
 
-    private final static String FACILITYOFFICER =
-            "data/facilitiesOfficer.txt";
+    private final static String FACILITYOFFICER = "data/facilitiesOfficer.txt";
 
     public FacilityOfficer(String userID, String password, String name, String email, String phone, LocalDate dob, String gender, LocalDate dateJoined, String role) {
         super(userID, password, name, email, phone, dob, gender, dateJoined);
