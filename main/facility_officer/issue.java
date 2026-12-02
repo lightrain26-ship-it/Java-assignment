@@ -27,6 +27,10 @@ public class issue {
             throw new IllegalArgumentException("Date cannot be empty");
         }
 
+        if (briefDescription == null || briefDescription.trim().isEmpty()) {
+            throw new IllegalArgumentException("Brief description cannot be empty");
+        }
+
         String text = briefDescription.trim();
 
         if (text.length() < 5 || text.length() > 70) {
@@ -206,7 +210,7 @@ public class issue {
         }
 
         if ("Disposed".equals(newStatus)) {
-            roomEquipment.updateRoomQty(iss.getRoomId(), iss.getEquipmentId(), roomQty - iss.getAffected());
+            roomEquipment.updateRoomQtySkipIssue(iss.getRoomId(), iss.getEquipmentId(), roomQty - iss.getAffected(), iss.getIssueId());
         }
 
         iss.setStatus(newStatus);

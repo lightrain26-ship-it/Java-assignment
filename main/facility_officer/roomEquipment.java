@@ -26,6 +26,10 @@ public class roomEquipment {
             throw new IllegalArgumentException("Room ID cannot be blank.");
         }
 
+        if (roomName == null || roomName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Room name cannot be blank.");
+        }
+
         String rName = roomName.trim();
 
         for (int n = 0; n < rName.length(); n++) {
@@ -157,14 +161,36 @@ public class roomEquipment {
         throw new IllegalArgumentException("Equipment not found: " + equipmentId);
     }
 
-    // If changing the room's quantity, it will recalculates the equipment's total quantity
+    // Normal room quantity update
     public static void updateRoomQty(String roomId, String equipmentId, int newQty) {
+        updateRoomQtySkipIssue(roomId, equipmentId, newQty, null); // no issue to exclude
+    }
+
+    // Update the room quantity while skipping the issue currently being disposed
+    public static void updateRoomQtySkipIssue(String roomId, String equipmentId, int newQty, String skipIssueId) {
+        //Check if the new quantity is valid
         if (newQty < 0) {
             throw new IllegalArgumentException("Room quantity cannot be negative.");
         }
 
         if (newQty > MAX_QTY) {
             throw new IllegalArgumentException("Room quantity cannot be more than " + MAX_QTY + ".");
+        }
+
+        // Calculate the total affected quantity from other issues that are still "In Progress"
+        // Skip the current issue because its affected quantity will already be reduced
+        int inProgress = 0;
+
+        for (issue is : issue.loadIssue()) {
+            if (is.getRoomId().equals(roomId) && is.getEquipmentId().equals(equipmentId) && "In Progress".equals(is.getStatus())
+                && (skipIssueId == null || !is.getIssueId().equals(skipIssueId))) {
+                inProgress += is.getAffected();
+            }
+        }
+
+        // To make sure the remaining room quantity is enough for the other "In Progress" issues
+        if (newQty < inProgress) {
+            throw new IllegalArgumentException("Room quantity cannot be less than " + inProgress + ", because that many are in 'In Progress' issues. Resolve or dispose the issue first.");
         }
 
         List<String[]> rows = CRUD.readFile(ROOM_FILE);
@@ -174,7 +200,7 @@ public class roomEquipment {
 
         // Both columns must match: room_id is column 0, equipment_id is column 2
             if (row[0].equals(roomId) && row[2].equals(equipmentId)) {
-                row[3] = String.valueOf(newQty);         
+                row[3] = String.valueOf(newQty);    // Save new quantity for this room     
                 WriteFile.overWriteFile(ROOM_FILE, rows); 
 
                 loadRoomEquipment();         // refresh the in-memory list
@@ -187,11 +213,21 @@ public class roomEquipment {
 
     // Move this equipment from one room to another room (the quantity stays the same)
     public static void updateRoom(String oldRoomId, String equipmentId, String newRoomName) {
-        String newRoomId = getRoomIdByName(newRoomName);
+        if (oldRoomId == null || oldRoomId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Old room ID cannot be blank.");
+        }
+        if (equipmentId == null || equipmentId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Equipment ID cannot be blank.");
+        }
+        if (newRoomName == null || newRoomName.trim().isEmpty()) {
+            throw new IllegalArgumentException("New room name cannot be blank.");
+        }
+        
+        String newRoomId = getRoomIdByName(newRoomName.trim());
+
         if (newRoomId == null) {
             throw new IllegalArgumentException("Invalid room.");
         }
-    
         if (newRoomId.equals(oldRoomId)) {
             throw new IllegalArgumentException("Please choose a different room!");
         }
@@ -224,7 +260,7 @@ public class roomEquipment {
         }
 
         neww[0] = newRoomId;     // change the room ID
-        neww[1] = newRoomName;   // change the room name
+        neww[1] = newRoomName.trim();   // change the room name
         WriteFile.overWriteFile(ROOM_FILE, rows);
 
         loadRoomEquipment();
