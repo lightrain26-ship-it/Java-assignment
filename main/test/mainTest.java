@@ -10,7 +10,7 @@ import manager.ManagerMenu;
 public class mainTest {
     public static void main(String[] args) {
         //ManagerMenu.managerMainMenu();
-        StudentMenu.studentMainMenu();
+        //StudentMenu.studentMainMenu();
     }
 
     // public static void main(String[] args) {
