@@ -3,7 +3,6 @@ package General;
 import static General.Room.MIN_CAPACITY;
 import Util.CRUD;
 import Util.FileMenu;
-import Util.Time;
 import java.io.File;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -18,6 +17,8 @@ import java.util.List;
 
 
 public class Schedule{
+    private final String SCHEDULE = "src/instructor/classSchedule.txt";
+    
     private final int classInterval = 15;
     private final int slotInterval = 5;
     private final LocalTime OPEN = LocalTime.of(14, 0); //academy starts open time
@@ -34,6 +35,14 @@ public class Schedule{
     private ScheStats status;
     private MAClass classID;
     private Room room;
+    
+    
+    private int duration;
+    
+   // private ArrayList<Schedule> cs = read; // put it inside or outside mybe
+   // private ArrayList<Attendance> atts = repo;
+    
+    
    
     public Schedule(){}
     
@@ -54,7 +63,7 @@ public class Schedule{
         return sTime;}
     public LocalTime getEndTime(){return eTime;}
     public LocalDate getDate(){return date;}
-    //THIS ONE I'M STILL CONSIDERING...
+    
     public ScheStats getStatus(){
         LocalDateTime dT = LocalDateTime.of(date, eTime);
         
@@ -82,28 +91,7 @@ public class Schedule{
     */
     
     //CREATE A VALIATION WHERE DURATION MUST BE SET FIRST BEFORE CHOOSING THE TIME..
-    private boolean isFreeSlot(LocalDate sd, LocalDate ed, String instID, LocalTime s1, LocalTime e1){
-        
-        for(Schedule s : loadSchedule() ){
-            if(!s.getClassID().getInstructor().getId().equals(instID)){
-                continue;
-            }
-            
-            if(!s.getDate().isBefore(sd) && !s.getDate().isAfter(ed)){
-                continue;
-            }
-            
-            if(Time.isOverlapTime(s1, e1, s.getStartTime(), s.getEndTime())){
-                return false;
-            }
-        }
-        return true;
-    }
-
-    //either use Schedule class or imediate date.... but the date must be string
-    //CONSIDER: String date and instID, because if using Schedule object, I might need to set the value first
-    //THis one is to obtain the free time slot for the instructor itself..
-        private boolean isFreeSlot(LocalDate sd, LocalDate ed, String instID, LocalTime s1, LocalTime e1, List<Schedule> all){
+    private boolean isFreeSlot(LocalDate sd, LocalDate ed, String instID, LocalTime s1, LocalTime e1, List<Schedule> all){
         
         for(Schedule s : all ){
             if(!s.getClassID().getInstructor().getId().equals(instID)){
@@ -150,7 +138,9 @@ public class Schedule{
         
         return timeSlot;   
     }
-        //Validation On dates
+    
+   
+    //Validation On dates
     //non clickable event for the GUI if false
     public boolean isFreeDate(LocalDate sd, LocalDate ed, String instID, int duration){
         return !dispFreeTimeSlot(sd,ed, instID, duration).isEmpty();
@@ -211,7 +201,7 @@ public class Schedule{
                     continue;
                 }
                 //returns false if it's overlaps
-                if(!Time.isOverlapTime(s.getStartTime(), s.getEndTime(), sT, eT)){
+                if(!isOverlapTime(s.getStartTime(), s.getEndTime(), sT, eT)){
                     f=false;
                     break;
                 }
@@ -233,7 +223,7 @@ public class Schedule{
             if(!s.getDate().equals(date)){
                 continue;
             }
-            if(!Time.isOverlapTime(s.getStartTime(), s.getEndTime(), sT, eT)){
+            if(!isOverlapTime(s.getStartTime(), s.getEndTime(), sT, eT)){
                 continue;
             }
             //there is a conflicting schedule..
@@ -322,5 +312,7 @@ public class Schedule{
         l.sort(Comparator.comparing(Schedule::getDate).thenComparing(Schedule::getStartTime));
     }
     
- 
+    public static boolean isOverlapTime(LocalTime st1, LocalTime ed1, LocalTime st2, LocalTime ed2){ 
+        return st1.isBefore(ed2) && st2.isBefore(ed1);
+    }
 }
