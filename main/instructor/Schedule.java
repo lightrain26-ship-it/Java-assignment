@@ -17,9 +17,6 @@ import java.util.List;
 
 
 public class Schedule{
-    private final String SCHEDULE = "src/instructor/classSchedule.txt";
-    
-    private final int classInterval = 15;
     private final int slotInterval = 5;
     private final LocalTime OPEN = LocalTime.of(14, 0); //academy starts open time
     private final LocalTime CLOSE = LocalTime.of(21, 0); // academy close time
