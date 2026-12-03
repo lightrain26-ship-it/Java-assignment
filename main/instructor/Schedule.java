@@ -103,19 +103,44 @@ public class Schedule{
     //either use Schedule class or imediate date.... but the date must be string
     //CONSIDER: String date and instID, because if using Schedule object, I might need to set the value first
     //THis one is to obtain the free time slot for the instructor itself..
+        private boolean isFreeSlot(LocalDate sd, LocalDate ed, String instID, LocalTime s1, LocalTime e1, List<Schedule> all){
+        
+        for(Schedule s : all ){
+            if(!s.getClassID().getInstructor().getId().equals(instID)){
+                continue;
+            }
+
+            
+            if(!s.getDate().isBefore(sd) && !s.getDate().isAfter(ed)){
+                continue;
+            }
+            
+            if(isOverlapTime(s1, e1, s.getStartTime(), s.getEndTime())){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    //either use Schedule class or imediate date.... but the date must be string
+    //CONSIDER: String date and instID, because if using Schedule object, I might need to set the value first
+    //THis one is to obtain the free time slot for the instructor itself..
     public List<String> dispFreeTimeSlot(LocalDate sd, LocalDate ed, String instID, int duration){
         List<String> timeSlot = new ArrayList<>();
         if (duration <= MIN_DURATION || duration >= MAX_DURATION) {
             return timeSlot;
         }
+        //mutable
         LocalTime start = OPEN; 
+        List<Schedule> scheList = loadSchedule();
+        
         while(!start.plusMinutes(duration).isAfter(CLOSE)){
             
             
             LocalTime end = start.plusMinutes(duration);
             
             
-            if(isFreeSlot(sd, ed, instID, start, end)){
+            if(isFreeSlot(sd, ed, instID, start, end, scheList)){
                 timeSlot.add(start+ "-"+ end);
             }
             
@@ -125,30 +150,7 @@ public class Schedule{
         
         return timeSlot;   
     }
-    
-    public List<String> dispFreeTimeSlot(LocalDate sd, LocalDate ed, String instID, int duration, String scheID){
-        List<String> timeSlot = new ArrayList<>();
-        if (duration <= MIN_DURATION || duration >= MAX_DURATION) {
-            return timeSlot;
-        }
-        LocalTime start = OPEN; 
-        while(!start.plusMinutes(duration).isAfter(CLOSE)){
-            
-            
-            LocalTime end = start.plusMinutes(duration);
-            
-            
-            if(isFreeSlot(sd, ed, instID, start, end)){
-                timeSlot.add(start+ "-"+ end);
-            }
-            
-            start = start.plusMinutes(slotInterval);
-            
-        }
-        
-        return timeSlot;   
-    }
-    //Validation On dates
+        //Validation On dates
     //non clickable event for the GUI if false
     public boolean isFreeDate(LocalDate sd, LocalDate ed, String instID, int duration){
         return !dispFreeTimeSlot(sd,ed, instID, duration).isEmpty();
