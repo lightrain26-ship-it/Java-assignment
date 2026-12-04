@@ -77,10 +77,10 @@ public class ManagePayment {
 
         List<PaymentRecord> results = new ArrayList<>();
         for (PaymentRecord payment : getAllPayments()) {
-            if (hasKeyword && !payment.matches(cleanKeyword)) {
+            if(hasKeyword && !payment.matches(cleanKeyword)) {
                 continue;
             }
-            if (!allMethod && (payment.getMethod() == null || !payment.getMethod().trim().equalsIgnoreCase(cleanMethod))) {
+            if(!allMethod && (payment.getMethod() == null || !payment.getMethod().trim().equalsIgnoreCase(cleanMethod))) {
                 continue;
             }
             results.add(payment);

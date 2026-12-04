@@ -35,9 +35,6 @@ public class ManageStudent extends ManageAccount {
         return MIN_AGE;
     }
 
-    //===================================================================================================================================
-    //                                                  HELPER METHODS
-    //===================================================================================================================================
     //HELPER METHODS
     //Check the student ID format (e.g. STU001) and change it to upper case
     private String checkStudentID(String studentID) {

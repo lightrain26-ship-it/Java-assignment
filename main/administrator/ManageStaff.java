@@ -52,9 +52,6 @@ public class ManageStaff extends ManageAccount {
         return ROLES;
     }
 
-    //===================================================================================================================================
-    //                                                  HELPER METHODS
-    //===================================================================================================================================
     //HELPER METHODS
     //Check the staff ID format (e.g. ADM001) and change it to upper case. The 3 letters must belong to a staff role
     private String checkStaffID(String staffID) {
