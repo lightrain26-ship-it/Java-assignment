@@ -321,12 +321,6 @@ public class ManageStaff extends ManageAccount {
         return results;
     }
 
-    //OBJECT ORIENTED
-    //Method overloading: same name searchStaff, but this one has only the keyword and searches in every role
-    public List<StaffAccount> searchStaff(String keyword) {
-        return searchStaff(keyword, "All roles");
-    }
-
     //===================================================================================================================================
     //                                                  UPDATE STAFF
     //===================================================================================================================================
