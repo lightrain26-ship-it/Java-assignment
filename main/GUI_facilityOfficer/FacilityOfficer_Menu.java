@@ -10,7 +10,7 @@ package GUI_facilityOfficer;
  */
 public class FacilityOfficer_Menu extends javax.swing.JFrame {
     private String officerId;
-    
+
     /**
      * Creates new form FacilityOfficerMenu
      */

@@ -30,10 +30,18 @@ public class AddEquipmentForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         
+        loadRoomBox();
         showAssigned(); // display the room assign
     }
     
-    // 
+    // HELPER METHOD: LOAD ROOMS INTO THE DROPDOWN BOX
+    private void loadRoomBox() {
+        roomBox.removeAllItems();
+        
+        for(String room : roomEquipment.RoomOptions()) {
+            roomBox.addItem(room);
+        }
+    }
     
     //HELPER METHOD: show the rooms that were added so far
     private void showAssigned(){
@@ -44,7 +52,7 @@ public class AddEquipmentForm extends javax.swing.JFrame {
                 
         for (roomEquipment r : assign) {
             tab.addRow(new Object[] {
-                r.getRoomName(), 
+                r.getRoomId() + " - " + r.getRoomName(), 
                 r.getQty()
             });
             sum += r.getQty();
@@ -154,9 +162,9 @@ public class AddEquipmentForm extends javax.swing.JFrame {
         finishBtn.setText("Finish");
         finishBtn.addActionListener(this::finishBtnActionPerformed);
 
-        roomBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Karate Dojo", "Judo Hall", "Taekwondo Studio", "MMA Training Room", "Muay Thai Gym", "Kung Fu Hall" }));
+        roomBox.addActionListener(this::roomBoxActionPerformed);
 
-        roomLabel.setText("Room Name:");
+        roomLabel.setText("Room:");
 
         roomQtyLabel.setText("Room Quantity:");
 
@@ -182,7 +190,7 @@ public class AddEquipmentForm extends javax.swing.JFrame {
                 {null, null}
             },
             new String [] {
-                "Room Name", "Room Quantity"
+                "Room (ID - Name)", "Room Quantity"
             }
         ) {
             Class[] types = new Class [] {
@@ -343,6 +351,7 @@ public class AddEquipmentForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void eqTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eqTxtActionPerformed
+
     }//GEN-LAST:event_eqTxtActionPerformed
 
     private void ttlQtyTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ttlQtyTxtActionPerformed
@@ -358,9 +367,22 @@ public class AddEquipmentForm extends javax.swing.JFrame {
     private void finishBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_finishBtnActionPerformed
         try {
             String name = eqTxt.getText().trim();
-            int totalQty = Integer.parseInt(ttlQtyTxt.getText().trim());
-            int minQty = Integer.parseInt(minQtyTxt.getText().trim());
+            String totalTxt = ttlQtyTxt.getText().trim();
+            String minTxt = minQtyTxt.getText().trim();
+            
+            if (name.isEmpty() || totalTxt.isEmpty() || minTxt.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Please fill the equipment details first!");
+                return;
+            }
+            
+            int totalQty = Integer.parseInt(totalTxt);
+            int minQty = Integer.parseInt(minTxt);
             String category = categoryBox.getSelectedItem().toString();
+            
+            if (assign.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Please assign the equipment to at least one room!");
+                return;
+            }
             
             int ok = JOptionPane.showConfirmDialog(this, "Are you sure you want to save this equipment?", 
                                                        "Confirm save", JOptionPane.YES_NO_OPTION);
@@ -414,29 +436,35 @@ public class AddEquipmentForm extends javax.swing.JFrame {
 
     private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
         try{
-            equipment.checkName(eqTxt.getText());
+            equipment.checkName(eqTxt.getText()); // Check the equipment name
             
-            String rName = roomBox.getSelectedItem().toString();
+            if (roomBox.getSelectedItem() == null) {
+                JOptionPane.showMessageDialog(this, "Please select a room!");
+                return;
+            }
+            
+            // Get Room ID and Name from the dropdown box
+            String selectedRoom = roomBox.getSelectedItem().toString();
+            String[] roomParts = selectedRoom.split(" - ", 2);
+            String rId = roomParts[0].trim();
+            String rName = roomParts[1].trim();
+
             int ttlQty = Integer.parseInt(ttlQtyTxt.getText().trim());
             int minQty = Integer.parseInt(minQtyTxt.getText().trim());
             int rQty = Integer.parseInt(roomQtyTxt.getText().trim());
-            String rId = roomEquipment.getRoomIdByName(rName);
             
             if (ttlQty < 1) {
                 JOptionPane.showMessageDialog(this, "Total quantity must be at least 1!");
                 return;
             }
-            
             if (minQty < 1) {
-                JOptionPane.showMessageDialog(this, "Minimum quanitty must be at least 1!");
+                JOptionPane.showMessageDialog(this, "Minimum quantity must be at least 1!");
                 return;
             }
-            
             if (rQty < 1) {
                 JOptionPane.showMessageDialog(this, "Room quantity must be at least 1!");
                 return;
             }
-            
             if (ttlQty < minQty){
                 JOptionPane.showMessageDialog(this, "Minimum quantity cannot exceed total quantity");
                 return;
@@ -477,7 +505,7 @@ public class AddEquipmentForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Equipment added to the room successfully!");
         }
         catch (NumberFormatException x) {
-            JOptionPane.showMessageDialog(this, "Total quantity and room quantity must be a whole numbers");
+            JOptionPane.showMessageDialog(this, "Total quantity, minimum quantity, and room quantity must be whole numbers");
         }
         catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
@@ -508,6 +536,9 @@ public class AddEquipmentForm extends javax.swing.JFrame {
         showAssigned();
         JOptionPane.showMessageDialog(this, "The assigned room has been removed successfully!");
     }//GEN-LAST:event_removeBtnActionPerformed
+
+    private void roomBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_roomBoxActionPerformed
+    }//GEN-LAST:event_roomBoxActionPerformed
 
     /**
      * @param args the command line arguments
@@ -543,4 +574,3 @@ public class AddEquipmentForm extends javax.swing.JFrame {
     private javax.swing.JTextField ttlQtyTxt;
     // End of variables declaration//GEN-END:variables
 }
-

@@ -70,10 +70,8 @@
                               <Component id="ttlQtyTxt" min="-2" pref="71" max="-2" attributes="0"/>
                               <Component id="nameTxt" min="-2" pref="237" max="-2" attributes="0"/>
                               <Component id="minQtyTxt" alignment="0" min="-2" pref="71" max="-2" attributes="0"/>
-                              <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                                  <Component id="categoryBox" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="roomBox" alignment="0" min="-2" pref="113" max="-2" attributes="0"/>
-                              </Group>
+                              <Component id="categoryBox" alignment="0" min="-2" pref="113" max="-2" attributes="0"/>
+                              <Component id="roomBox" alignment="0" min="-2" pref="175" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                   </Group>
@@ -257,20 +255,13 @@
         </Component>
         <Component class="javax.swing.JLabel" name="rmnameLabel">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Room Name:"/>
+            <Property name="text" type="java.lang.String" value="Room:"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JComboBox" name="roomBox">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="6">
-                <StringItem index="0" value="Karate Dojo"/>
-                <StringItem index="1" value="Judo Hall"/>
-                <StringItem index="2" value="Taekwondo Studio"/>
-                <StringItem index="3" value="MMA Training Room"/>
-                <StringItem index="4" value="Muay Thai Gym"/>
-                <StringItem index="5" value="Kung Fu Hall"/>
-              </StringArray>
+              <StringArray count="0"/>
             </Property>
           </Properties>
           <AuxValues>

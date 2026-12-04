@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 
-//DONEEE (?)
 package GUI_facilityOfficer;
 
 import facility_officer.equipment;

@@ -2,8 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
-//DONEE
 package GUI_facilityOfficer;
 
 import facility_officer.equipment;
@@ -18,9 +16,6 @@ import java.util.List;
  * @author user
  */
 public class UpdateEquipmentForm extends javax.swing.JFrame {
-    private static final String[] ROOMS = {"Karate Dojo", "Judo Hall", "Taekwondo Studio", 
-                                           "MMA Training Room", "Muay Thai Gym", "Kung Fu Hall"};
-    
     private String officerId;
     private String roomId;
     
@@ -52,7 +47,7 @@ public class UpdateEquipmentForm extends javax.swing.JFrame {
             roomQtyTxt.setEnabled(false);
         }
         else {
-            modeLabel.setText("Note: You can only change the room name and quantity of the equipment inside the room!");
+            modeLabel.setText("Note: You can only change the room and quantity of the equipment inside the room!");
             nameTxt.setEditable(false);
             minQtyTxt.setEditable(false);
             categoryBox.setEnabled(false);
@@ -101,20 +96,35 @@ public class UpdateEquipmentForm extends javax.swing.JFrame {
 
         // Dropdown: the current room + rooms that don't have this equipment yet
         roomBox.removeAllItems();
-        for (String name : ROOMS) {
-            String id = roomEquipment.getRoomIdByName(name);
+        List<String> options = roomEquipment.RoomOptions();
+        for (String option : options) {
+            String[] parts = option.split(" - ", 2);
+            String id = parts[0].trim();
+            
             boolean taken = false;
+            
+            // Check whether another room has this equipment or not
             for (roomEquipment r : inRooms) {
                 if (r.getRoomId().equals(id) && !id.equals(roomId)) {
                     taken = true;
+                    break;
                 }
             }
             if (!taken) {
-                roomBox.addItem(name);
+                roomBox.addItem(option);
             }
         }
-
-        roomBox.setSelectedItem(current.getRoomName());
+        
+        // Select the current room using the ID
+        for (int m = 0; m < roomBox.getItemCount(); m++) {
+            String[] part = roomBox.getItemAt(m).split(" - ", 2);
+            
+            if (part[0].trim().equals(roomId)) {
+                roomBox.setSelectedIndex(m);
+                break;
+            }
+        }
+        
         roomBox.setEnabled(true);
         roomQtyTxt.setText(String.valueOf(current.getQty()));
         oldQty = current.getQty();
@@ -205,9 +215,7 @@ public class UpdateEquipmentForm extends javax.swing.JFrame {
         updateBtn.setText("Update");
         updateBtn.addActionListener(this::updateBtnActionPerformed);
 
-        rmnameLabel.setText("Room Name:");
-
-        roomBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Karate Dojo", "Judo Hall", "Taekwondo Studio", "MMA Training Room", "Muay Thai Gym", "Kung Fu Hall" }));
+        rmnameLabel.setText("Room:");
 
         roomQtyLabel.setText("Room Quantity:");
 
@@ -236,9 +244,8 @@ public class UpdateEquipmentForm extends javax.swing.JFrame {
                             .addComponent(ttlQtyTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(nameTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(minQtyTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(categoryBox, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(roomBox, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                            .addComponent(categoryBox, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(roomBox, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(18, 18, 18)
                 .addComponent(updateBtn)
                 .addGap(24, 24, 24))
@@ -317,7 +324,6 @@ public class UpdateEquipmentForm extends javax.swing.JFrame {
             String newCategory = null;
             int newMin = 0;
             int newQty = 0;
-            String newrName = null;
             String newrId = null;
             boolean roomChanged = false;
             boolean qtyChanged = false;
@@ -356,17 +362,22 @@ public class UpdateEquipmentForm extends javax.swing.JFrame {
                     return;
                 }
 
-                if (newQty < 0) {
-                    JOptionPane.showMessageDialog(this, "Room quantity cannot be negative.");
+                if (newQty < 1) {
+                    JOptionPane.showMessageDialog(this, "Room quantity must be at least 1!");
                     return;
                 }
                 if (newQty > roomEquipment.MAX_QTY) {
                     JOptionPane.showMessageDialog(this, "Room quantity cannot be more than " + roomEquipment.MAX_QTY + ".");
                     return;
                 }
-
-                newrName = roomBox.getSelectedItem().toString();
-                newrId = roomEquipment.getRoomIdByName(newrName);
+                if (roomBox.getSelectedItem() == null) {
+                    JOptionPane.showMessageDialog(this, "Please select a room!");
+                    return;
+                }
+                
+                String selectRoom = roomBox.getSelectedItem().toString();
+                String[] roomPart = selectRoom.split(" - ", 2);
+                newrId = roomPart[0].trim();
                 roomChanged = !newrId.equals(roomId);
                 qtyChanged = newQty != oldQty;
 
@@ -391,7 +402,7 @@ public class UpdateEquipmentForm extends javax.swing.JFrame {
             }
             else {
                 if (roomChanged) {
-                    oh.changeRoom(roomId, id, newrName);
+                    oh.changeRoom(roomId, id, newrId);
                     roomId = newrId;   // the equipment is now in the new room, so remember the new room
                 }
 
