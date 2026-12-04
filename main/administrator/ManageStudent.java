@@ -35,9 +35,6 @@ public class ManageStudent extends ManageAccount {
         return MIN_AGE;
     }
 
-    //===================================================================================================================================
-    //                                                  HELPER METHODS
-    //===================================================================================================================================
     //HELPER METHODS
     //Check the student ID format (e.g. STU001) and change it to upper case
     private String checkStudentID(String studentID) {
@@ -168,37 +165,31 @@ public class ManageStudent extends ManageAccount {
         if (keyword == null || keyword.trim().isEmpty()) {
             throw new IllegalArgumentException("Search keyword cannot be empty");
         }
-        keyword = keyword.trim();
-
-        List<StudentAccount> results = new ArrayList<>();
-        for (StudentAccount student : getAllStudents()) {
-            if (student.matches(keyword)) {
-                results.add(student);
-            }
-        }
-        return results;
+        return searchStudents(keyword.trim(), "All specialties", "All grades");
     }
 
-    //Search student by keyword and specialty and grade
+    //Search/filter active students by optional keyword, specialty, and grade (AND logic)
     public List<StudentAccount> searchStudents(String keyword, String specialty, String grade) {
-        List<StudentAccount> baseList = searchStudents(keyword);
-        List<StudentAccount> filtered = new ArrayList<>();
-
+        String cleanKeyword = (keyword == null) ? "" : keyword.trim();
         String cleanSpecialty = (specialty == null) ? "" : specialty.trim();
         String cleanGrade = (grade == null) ? "" : grade.trim();
 
-        for (StudentAccount student : baseList) {
-            boolean matchSpecialty = cleanSpecialty.isEmpty()
-                    || cleanSpecialty.equalsIgnoreCase("All specialties")
-                    || (student.getSpecialty() != null && student.getSpecialty().equalsIgnoreCase(cleanSpecialty));
+        boolean hasKeyword = !cleanKeyword.isEmpty();
+        boolean allSpecialty = cleanSpecialty.isEmpty() || cleanSpecialty.equalsIgnoreCase("All specialties");
+        boolean allGrade = cleanGrade.isEmpty() || cleanGrade.equalsIgnoreCase("All grades");
 
-            boolean matchGrade = cleanGrade.isEmpty()
-                    || cleanGrade.equalsIgnoreCase("All grades")
-                    || (student.getGrade() != null && student.getGrade().equalsIgnoreCase(cleanGrade));
-
-            if (matchSpecialty && matchGrade) {
-                filtered.add(student);
+        List<StudentAccount> filtered = new ArrayList<>();
+        for (StudentAccount student : getAllStudents()) {
+            if (hasKeyword && !student.matches(cleanKeyword)) {
+                continue;
             }
+            if (!allSpecialty && (student.getSpecialty() == null || !student.getSpecialty().equalsIgnoreCase(cleanSpecialty))) {
+                continue;
+            }
+            if (!allGrade && (student.getGrade() == null || !student.getGrade().equalsIgnoreCase(cleanGrade))) {
+                continue;
+            }
+            filtered.add(student);
         }
 
         return filtered;

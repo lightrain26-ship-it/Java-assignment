@@ -3,8 +3,6 @@ package administrator;
 import common_code.CRUD;
 import common_code.FileMenu;
 import java.io.File;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,81 +57,30 @@ public class ManagePayment {
     public List<String> getMethods() {
         List<String> methods = new ArrayList<>();
         for (PaymentRecord payment : getAllPayments()) {
-            if (!methods.contains(payment.getMethod())) {
-                methods.add(payment.getMethod());
+            String method = payment.getMethod();
+            if (method != null && !method.trim().isEmpty() && !methods.contains(method.trim())) {
+                methods.add(method.trim());
             }
         }
         return methods;
     }
 
-    //HELPER METHODS
-    //Values for the Status dropdown (every different status that is really inside payment.txt)
-    public List<String> getStatuses() {
-        List<String> statuses = new ArrayList<>();
-        for (PaymentRecord payment : getAllPayments()) {
-            if (!statuses.contains(payment.getStatus())) {
-                statuses.add(payment.getStatus());
-            }
-        }
-        return statuses;
-    }
+    //Search/filter payment records by optional keyword and payment method (AND logic)
+    public List<PaymentRecord> searchPayments(String keyword, String method) {
+        String cleanKeyword = (keyword == null) ? "" : keyword.trim();
+        String cleanMethod = (method == null) ? "" : method.trim();
 
-    //HELPER METHODS
-    //Total amount of the payments with status Paid
-    public double getTotalPaid(List<PaymentRecord> payments) {
-        double total = 0;
-        for (PaymentRecord payment : payments) {
-            if (payment.getStatus().equalsIgnoreCase("Paid")) {
-                total += payment.getAmount();
-            }
-        }
-        return total;
-    }
-
-    //HELPER METHODS
-    //Check a date typed by admin (yyyy-MM-dd). Empty means "no date limit" and returns null
-    private LocalDate checkFilterDate(String text, String fieldName) {
-        if (text == null || text.trim().isEmpty()) {
-            return null;
-        }
-        text = text.trim();
-        if (!text.matches("\\d{4}-\\d{2}-\\d{2}")) {
-            throw new IllegalArgumentException(fieldName + " date must be in yyyy-MM-dd with numbers only (e.g. 2026-09-01)");
-        }
-        try {
-            return LocalDate.parse(text);
-        } catch (DateTimeParseException e) {
-            throw new IllegalArgumentException(fieldName + " date is not a real date (check the month and day)");
-        }
-    }
-
-    //Search with the filters of the Payment Records screen. Every filter can be empty / "All":
-    //keyword = payment, booking, student or class ID | status and method = dropdown | from and to = date range (included)
-    public List<PaymentRecord> searchPayments(String keyword, String status, String method, String fromText, String toText) {
-        LocalDate from = checkFilterDate(fromText, "From");
-        LocalDate to = checkFilterDate(toText, "To");
-        if (from != null && to != null && from.isAfter(to)) {
-            throw new IllegalArgumentException("From date cannot be after To date");
-        }
-        boolean hasKeyword = keyword != null && !keyword.trim().isEmpty();
-        boolean allStatus = status == null || status.equals("All");
-        boolean allMethod = method == null || method.equals("All");
+        boolean hasKeyword = !cleanKeyword.isEmpty();
+        boolean allMethod = cleanMethod.isEmpty()
+                || cleanMethod.equalsIgnoreCase("All")
+                || cleanMethod.equalsIgnoreCase("All payment methods");
 
         List<PaymentRecord> results = new ArrayList<>();
         for (PaymentRecord payment : getAllPayments()) {
-            if (hasKeyword && !payment.matches(keyword.trim())) {
+            if(hasKeyword && !payment.matches(cleanKeyword)) {
                 continue;
             }
-            if (!allStatus && !payment.getStatus().equals(status)) {
-                continue;
-            }
-            if (!allMethod && !payment.getMethod().equals(method)) {
-                continue;
-            }
-            if (from != null && payment.getPaymentDate().isBefore(from)) {
-                continue;
-            }
-            if (to != null && payment.getPaymentDate().isAfter(to)) {
+            if(!allMethod && (payment.getMethod() == null || !payment.getMethod().trim().equalsIgnoreCase(cleanMethod))) {
                 continue;
             }
             results.add(payment);
