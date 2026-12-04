@@ -19,40 +19,46 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+package attendoff;
+
+
+import General.ScheStats;
+import General.Schedule;
+import Util.CRUD;
+import Util.FileMenu;
+import attendoff.Booking.BookStats;
+import instructor.AttendanceOfficer;
+import java.io.File;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+
+
 public class ManageAttendance {
     private String atdOffID;
-    
-    
+    List<Schedule> scheList ;
+    List<Attendance> atdList ;
     public ManageAttendance(String atdOffID){
         this.atdOffID = atdOffID;
+        scheList = Schedule.loadSchedule();
+        atdList =  Attendance.loadAtd();
     }
     
-    // To display class and later to go to the schedule as well
-    public List<MAClass> dispOnGoingClass(){
-        List<MAClass> cl = MAClass.loadClass();
-        List<MAClass> fC = new ArrayList<>();
-        
-        for(MAClass c :cl){
-            if(!c.getEndDate().isAfter(LocalDate.now())){
-                fC.add(c);
-            }
-        }
-        return fC;
-    } 
+    public ManageAttendance(){}
     
     // This one for generateing new Attendance
    
     public List<Schedule> dispNeedtoMarkSche(){
-        List<Schedule> scheList = Schedule.loadSchedule();
-        List<Attendance> aL = Attendance.loadAtd();
-        
         List<Schedule> fs =new ArrayList<>();
         for(Schedule s : scheList){
             if(s.getStatus() != ScheStats.COMPLETED){
                 continue;
             }
             
-            if(!isAtdExist(s.getID(), aL)){
+            if(!isAtdExist(s.getID(), atdList)){
                 fs.add(s);
             }
         }
@@ -62,16 +68,13 @@ public class ManageAttendance {
     
     //past schedule means it has been marked
     public List<Schedule> dispMarkedSche(){
-        List<Schedule> scheList = Schedule.loadSchedule();
-        List<Attendance> aL = Attendance.loadAtd();
-        
         List<Schedule> ps = new ArrayList<>();
         for(Schedule s : scheList){
             //if(!s.getClassID().getID().equals(classID)){
             //    continue;
             //}
 
-            if(isAtdExist(s.getID(),aL)){
+            if(isAtdExist(s.getID(),atdList)){
                 ps.add(s);
             }
         }
@@ -79,7 +82,41 @@ public class ManageAttendance {
         return ps;
     }
     
+    public List<Schedule> searchSchedule(String key, String cat){
+        
+         List<Schedule> filtered = new ArrayList<>();
+
+            if(key.isEmpty()){
+                return filtered;
+            }
+
+            for(Schedule a : Schedule.loadSchedule()){
+                String x = "";
+                switch(cat){
+                    case "Instructor" -> x = a.getClassID().getInstructor().getName();
+                    case "Discipline" -> x = a.getClassID().getDiscipline();
+                    case "Grade" -> x = a.getClassID().getGrade();
+                    case "Status" -> x = a.getStatus().toString();
+                }
+
+                if (x.trim().toLowerCase().contains(key.trim().toLowerCase())){
+                    filtered.add(a);
+                }
+            }
+            return filtered;
+    }
     
+        public List<Schedule> filterDate(List<Schedule> list, LocalDate sd){
+            List<Schedule> filtered = new ArrayList<>();
+
+            for(Schedule a : list){
+
+                if(!a.getDate().isEqual(sd)){
+                    filtered.add(a);
+                }
+            }
+            return filtered;
+        }
     
     //This must be perform in JToggleButton present,late, and absent (Put them in a groupButton)... can also be used to both update and add the attendance
     //or perhaps.. this att is already updaeted one...
@@ -88,12 +125,9 @@ public class ManageAttendance {
         String dateTime = att.getDateTime().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")); //put it inside the markAtd.
         boolean f = false;
         
-        //String[] header = {"scheID", "studentID", "Status","DateTime", "atdOffID"};
-        File file = new File(Attendance.ATTENDANCE);
-        
         List<String[]> updated = new ArrayList<>();
-        //updated.add(header);
-        for(Attendance a: Attendance.loadAtd()){
+        
+        for(Attendance a: atdList){
             if(a.getSchedule().getID().equals(att.getSchedule().getID()) &&
                a.getStudent().getId().equals(att.getStudent().getId())){
                 
@@ -122,8 +156,6 @@ public class ManageAttendance {
     //will add each =
     public boolean generateAtd(String scheID){
         
-        List<Schedule> scheList = Schedule.loadSchedule();
-        List<Attendance> atdList = Attendance.loadAtd();
         List<String[]> atds = new ArrayList<>();
         
         
