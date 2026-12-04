@@ -22,9 +22,6 @@ public class AddEquipmentForm extends javax.swing.JFrame {
     private List<roomEquipment> assign = new ArrayList<>();
     private String newId = equipment.generateID();
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddEquipmentForm.class.getName());
-
-    
     /**
      * Creates new form add
      */
@@ -346,7 +343,6 @@ public class AddEquipmentForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void eqTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eqTxtActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_eqTxtActionPerformed
 
     private void ttlQtyTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ttlQtyTxtActionPerformed
@@ -411,11 +407,9 @@ public class AddEquipmentForm extends javax.swing.JFrame {
     }//GEN-LAST:event_finishBtnActionPerformed
 
     private void minQtyTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_minQtyTxtActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_minQtyTxtActionPerformed
 
     private void roomQtyTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_roomQtyTxtActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_roomQtyTxtActionPerformed
 
     private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
@@ -491,7 +485,6 @@ public class AddEquipmentForm extends javax.swing.JFrame {
     }//GEN-LAST:event_addBtnActionPerformed
 
     private void tblRoomMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRoomMouseClicked
-        // TODO add your handling code here:
     }//GEN-LAST:event_tblRoomMouseClicked
 
     private void removeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeBtnActionPerformed
@@ -519,27 +512,6 @@ public class AddEquipmentForm extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new AddEquipmentForm("FAC001").setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel NOTELABEL;
