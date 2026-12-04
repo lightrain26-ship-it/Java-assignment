@@ -12,7 +12,8 @@ public class roomEquipment {
     private final String roomName;
     private final String equipmentId;
     private int qty;
-
+    
+    private static final File ROOMINFO_FILE = new File("data", FileMenu.ROOM);
     private static final File ROOM_FILE = new File("data", FileMenu.ROOMEQUIPMENT);
     private static final File EQUIPMENT_FILE = new File("data", FileMenu.EQUIPMENT);
     private static final String ROLE = "Facilities Officers";
@@ -101,22 +102,37 @@ public class roomEquipment {
         }
     }
 
-    // Defined Room ID
-    public static String getRoomIdByName(String roomName) {
-    switch (roomName) {
-        case "Karate Dojo":       return "R001";
-        case "Judo Hall":         return "R002";
-        case "Taekwondo Studio":  return "R003";
-        case "MMA Training Room": return "R004";
-        case "Muay Thai Gym":     return "R005";
-        case "Kung Fu Hall":      return "R006";
-        default: return null;
+    // Get Room Name using Room ID
+    public static String getRoomNameById(String roomId) {
+        List<String[]> rows = CRUD.readFile(ROOMINFO_FILE);
+
+        for (int i = 1; i < rows.size(); i++) {
+            String[] row = rows.get(i);
+
+            if (row[0].equalsIgnoreCase(roomId.trim())) {
+                return row[1]; // room name
+            }
+        }
+        return null;
     }
-}
-    
+
     // Other classes can read the list
     public static ArrayList<roomEquipment> getRoomRow() {
         return rmRows;
+    }
+
+    public static List<String> RoomOptions() {
+        List<String[]> row = CRUD.readFile(ROOMINFO_FILE);
+        List<String> Options = new ArrayList<>();
+
+        for (int k = 1; k < row.size(); k++) {
+            String[] parts = row.get(k);
+            
+            if (parts.length >= 2) {
+                Options.add(parts[0].trim() + " - " + parts[1].trim()); // room name - room ID
+            }
+        }
+        return Options;
     }
 
     // The total quantity of each equipment is summed across all rooms
@@ -212,22 +228,27 @@ public class roomEquipment {
     }
 
     // Move this equipment from one room to another room (the quantity stays the same)
-    public static void updateRoom(String oldRoomId, String equipmentId, String newRoomName) {
+    public static void updateRoom(String oldRoomId, String equipmentId, String newRoomId) {
         if (oldRoomId == null || oldRoomId.trim().isEmpty()) {
             throw new IllegalArgumentException("Old room ID cannot be blank.");
         }
         if (equipmentId == null || equipmentId.trim().isEmpty()) {
             throw new IllegalArgumentException("Equipment ID cannot be blank.");
         }
-        if (newRoomName == null || newRoomName.trim().isEmpty()) {
-            throw new IllegalArgumentException("New room name cannot be blank.");
+        if (newRoomId == null || newRoomId.trim().isEmpty()) {
+            throw new IllegalArgumentException("New room ID cannot be blank.");
         }
-        
-        String newRoomId = getRoomIdByName(newRoomName.trim());
 
-        if (newRoomId == null) {
-            throw new IllegalArgumentException("Invalid room.");
+        oldRoomId = oldRoomId.trim();
+        equipmentId = equipmentId.trim();
+        newRoomId = newRoomId.trim();
+
+        String newRoomName = getRoomNameById(newRoomId.trim()); // get the room name using the roomId
+
+        if (newRoomName == null) {
+            throw new IllegalArgumentException("Invalid room!");
         }
+
         if (newRoomId.equals(oldRoomId)) {
             throw new IllegalArgumentException("Please choose a different room!");
         }
@@ -262,7 +283,6 @@ public class roomEquipment {
         neww[0] = newRoomId;     // change the room ID
         neww[1] = newRoomName.trim();   // change the room name
         WriteFile.overWriteFile(ROOM_FILE, rows);
-
         loadRoomEquipment();
     }
 }

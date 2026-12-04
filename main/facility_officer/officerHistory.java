@@ -127,12 +127,12 @@ public class officerHistory {
     }
 
     // RoomEquipment: UPDATE (move the equipment to another room)
-    public void changeRoom(String oldRoomId, String equipmentId, String newRoomName) {
+    public void changeRoom(String oldRoomId, String equipmentId, String newRoomId) {
         String oldRoomName = findRoom(oldRoomId, equipmentId).getRoomName();   // read before the change
 
-        roomEquipment.updateRoom(oldRoomId, equipmentId, newRoomName);
+        String newRoomName = roomEquipment.getRoomNameById(newRoomId);
 
-        String newRoomId = roomEquipment.getRoomIdByName(newRoomName);
+        roomEquipment.updateRoom(oldRoomId, equipmentId, newRoomId); // move the equipment to another room
         String label = findEquipment(equipmentId).getEquipmentName() + " in " + newRoomName;
         log("UPDATE", "RoomEquipment", newRoomId + "-" + equipmentId, label, "room", oldRoomName, newRoomName);
     }

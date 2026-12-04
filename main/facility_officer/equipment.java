@@ -169,9 +169,9 @@ public class equipment {
             }
 
             // Check whether room ID matches the room name
-            String expectRoom = roomEquipment.getRoomIdByName(r.getRoomName().trim());
-            if (r.getRoomId() == null || expectRoom == null || !expectRoom.equals(r.getRoomId())) {
-                throw new IllegalArgumentException("Invalid room.");
+            String expectRoomName = roomEquipment.getRoomNameById(r.getRoomId().trim());
+            if (expectRoomName == null || !expectRoomName.equalsIgnoreCase(r.getRoomName())) {
+                throw new IllegalArgumentException("Invalid room!");
             }
 
             // Check duplicate room
