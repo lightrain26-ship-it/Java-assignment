@@ -160,6 +160,7 @@ public class Instructor_Menu extends javax.swing.JFrame {
     }//GEN-LAST:event_ratingBtnActionPerformed
 
     private void exitBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBtnActionPerformed
+        //TODO: DON"T KNOW WHERE TO GO
         this.dispose();
     }//GEN-LAST:event_exitBtnActionPerformed
 
