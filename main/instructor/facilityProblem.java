@@ -1,6 +1,7 @@
 package instructor;
 
 import common_code.CRUD;
+import Sample_Code_Test.Instructor;
 import common_code.FileMenu;
 import common_code.IDGenerator;
 import facility_officer.issue;
@@ -40,6 +41,25 @@ public class facilityProblem {
             default: throw new IllegalArgumentException("No room found for the specialty: " + specialty);
         }
     }
+
+    public static String getRoomIdByInstructorId(String instructorId) {
+        if (instructorId == null || instructorId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Instructor ID cannot be empty.");
+        }
+
+        Instructor ins = Instructor.findInst(instructorId.trim());
+        if (ins == null || ins.getId() == null) {
+            throw new IllegalArgumentException("Instructor not found.");
+        }
+
+        String specialty = ins.getSpeciality();
+
+        if (specialty == null || specialty.trim().isEmpty()) {
+            throw new IllegalArgumentException("Instructor specialty not found.");
+        }
+        return getRoomIdBySpecialty(specialty);
+    }
+
 
     public static issue addComplaint(String roomId, String equipmentId, int affected, String reportedBy, String description) {
         if (reportedBy == null || reportedBy.trim().isEmpty()) {

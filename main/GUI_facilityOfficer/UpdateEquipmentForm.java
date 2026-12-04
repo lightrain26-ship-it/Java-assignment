@@ -18,8 +18,6 @@ import java.util.List;
  * @author user
  */
 public class UpdateEquipmentForm extends javax.swing.JFrame {
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(UpdateEquipmentForm.class.getName());
-   
     private static final String[] ROOMS = {"Karate Dojo", "Judo Hall", "Taekwondo Studio", 
                                            "MMA Training Room", "Muay Thai Gym", "Kung Fu Hall"};
     

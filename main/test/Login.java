@@ -7,11 +7,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Login{
-    public enum LoginResult{
-        INVALID_EMAIL,
-        INVALID_PASSWORD_FORMAT,
-        SUCCESS,
-        INCORRECT_PASSWORD_EMAIL
+        public enum LoginResult{
+        INVALID_EMAIL("INVALID EMAIL!"),
+        INVALID_PASSWORD_FORMAT("Password must be atleast 8 Characters"),
+        SUCCESS("Success"),
+        INCORRECT_PASSWORD_EMAIL("Incorrect Email or Password!");
+        
+        private String desc;
+        private LoginResult(String desc){
+            this.desc = desc;
+        }
+        public String getDesc(){return desc;}
+        
     }
 
     private String userID;
