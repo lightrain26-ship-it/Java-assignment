@@ -80,10 +80,33 @@ public class ManageStudent extends ManageAccount {
         return new ManageStudent(loggedInID, userRole);
     }
 
+    //HELPER METHODS
+    //Check if class exist or not based on instructor.txt. If no instructor is found for the specialty + grade, then throw an error. This is called by addStudent() and updateStudent()
+    private void checkClassAvailability(String specialty, String grade) {
+        File instructorFile = new File("data", FileMenu.INSTRUCTOR); // adjust constant name if instructor file uses another name in FileMenu
+        List<String[]> rows = CRUD.readFile(instructorFile);
+        if (rows == null || rows.size() <= 1) {
+            throw new IllegalArgumentException("No class available for " + specialty + " (" + grade + ").");
+        }
+
+        for (int i = 1; i < rows.size(); i++) {
+            String[] row = rows.get(i);
+            //Skip deleted/inactive records, match specialty and grade 
+            if (row.length > 9 && row[1] != null && !row[1].equalsIgnoreCase(FileMenu.EMPTY_DOMAIN)) {
+                String instSpecialty = (row[8] == null) ? "" : row[8].trim();
+                String instGrade = (row[9] == null) ? "" : row[9].trim();
+                if (instSpecialty.equalsIgnoreCase(specialty) && instGrade.equalsIgnoreCase(grade)) {
+                    return;             //Available instructor found, then class can be taken
+                }
+            }
+        }
+
+        throw new IllegalArgumentException("Class is not available for " + specialty + " - " + grade + " (no instructor found).");
+    }
+
     //===================================================================================================================================
     //                                                  ADD STUDENT
     //===================================================================================================================================
-    //dob is the text typed by admin (yyyy-MM-dd)
     public StudentAccount addStudent(String name, String phone, String dob, String gender, String specialty, String grade) {
         checkCurrentUserActive();
 
@@ -94,6 +117,9 @@ public class ManageStudent extends ManageAccount {
         gender = checkGender(gender);
         specialty = checkSpecialty(specialty);
         grade = checkGrade(grade);
+
+        //check whether the class is available or not based on instructor.txt
+        checkClassAvailability(specialty, grade);
 
         //Prepare the values that's not typed by admin
         String id = IDGenerator.generateNextID(studentFile, logFile, "STU");
@@ -204,11 +230,14 @@ public class ManageStudent extends ManageAccount {
 
         //Check input values (same rules as add)
         name = checkName(name);
-        phone = checkPhone(phone, oldStudent.getId());              //its own phone number is allowed
+        phone = checkPhone(phone, oldStudent.getId());              //can use own phone number 
         LocalDate dobDate = checkDob(dob);
         gender = checkGender(gender);
         specialty = checkSpecialty(specialty);
         grade = checkGrade(grade);
+
+        //check if class is available or not based on instructor.txt
+        checkClassAvailability(specialty, grade);
 
         StudentAccount newStudent = new StudentAccount(oldStudent.getId(), oldStudent.getPassword(), name, oldStudent.getEmail(),
                 phone, dobDate, gender, specialty, grade, oldStudent.getDateJoined());
@@ -237,13 +266,13 @@ public class ManageStudent extends ManageAccount {
     //===================================================================================================================================
     //Find the student to delete. Call this BEFORE asking "are you sure?"
     public StudentAccount checkDeletable(String studentID) {
-        return findActiveStudent(studentID);        //error here if the ID does not exist
+        return findActiveStudent(studentID);        //error if the ID does not exist
     }
 
-    //The ID row stays in the txt file and everything else becomes N/A, so the same ID will never be used again
+    //Delete the student record from txt file
     public StudentAccount deleteStudent(String studentID) {
         StudentAccount student = checkDeletable(studentID);
-        CRUD.deactivateRecord(student.getId(), userRole, studentFile);
+        CRUD.deleteRecord(student.getId(), userRole, studentFile);
         logAction("DELETE", student, FileMenu.EMPTY_DOMAIN, FileMenu.EMPTY_DOMAIN, FileMenu.EMPTY_DOMAIN);
         return student;
     }
