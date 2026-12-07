@@ -1,13 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package attendoff;
 
 import General.MAClass;
 import Util.CRUD;
 import Util.FileMenu;
-import instructor.Repository;
 import instructor.Student;
 import java.io.File;
 import java.time.LocalDate;
@@ -16,25 +11,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Booking {
-    public enum BookStats{
-        COMPLETED,
-        CONFIRMED
-    }
-    
     private String bookingID;
     private Student student;
     private MAClass classID;
     private LocalDate bookingDate;
     private LocalDate scheduledDate;
-    private BookStats status;
+    private String status;
     
     public Booking(){}
     
     // Constructor
-    public Booking(String bookingID, Student student, MAClass classID,
-                   LocalDate bookingDate, LocalDate scheduledDate,
-                   BookStats status) {
-
+    public Booking(String bookingID, Student student, MAClass classID, LocalDate bookingDate, LocalDate scheduledDate, String status) {
         this.bookingID = bookingID;
         this.student = student;
         this.classID = classID;
@@ -44,29 +31,17 @@ public class Booking {
     }
 
     // Getters
-    public String getBookingID() {
-        return bookingID;
-    }
+    public String getBookingID(){return bookingID;}
 
-    public Student getStudent() {
-        return student;
-    }
+    public Student getStudent(){return student;}
 
-    public MAClass getClassID() {
-        return classID;
-    }
+    public MAClass getClassID(){return classID;}
 
-    public LocalDate getBookingDate() {
-        return bookingDate;
-    }
+    public LocalDate getBookingDate(){return bookingDate;}
 
-    public LocalDate getScheduledDate() {
-        return scheduledDate;
-    }
+    public LocalDate getScheduledDate(){return scheduledDate;}
 
-    public BookStats getStatus() {
-        return status;
-    }
+    public String getStatus(){return status;}
     
     public static List<Booking> loadBooking(){
           File file = new File(FileMenu.BOOKING);
@@ -77,14 +52,8 @@ public class Booking {
 
         try {
             for (String[] b : read) {
-                bookings.add(new Booking(
-                    b[0],
-                    Student.findStudent(b[1]),
-                    MAClass.findClass(b[2]),
-                    LocalDate.parse(b[3]),
-                    LocalDate.parse(b[4]),
-                    BookStats.valueOf(b[5].toUpperCase())
-                ));
+                bookings.add(new Booking(b[0],Student.findStudent(b[1]),MAClass.findClass(b[2]),
+                    LocalDate.parse(b[3]),LocalDate.parse(b[4]),b[5].toUpperCase()));
             }
 
         } catch (ArrayIndexOutOfBoundsException e) {
