@@ -20,8 +20,8 @@ public class AdministratorMenu extends javax.swing.JFrame {
     
     //CONSTRUCTOR
     //Save AdminID currently logged in
-    public AdministratorMenu(String userID) {
-        this.userID = userID;
+    public AdministratorMenu(String id) {
+        this.userID = id;
         initComponents();
         setLocationRelativeTo(null);
     }
