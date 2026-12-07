@@ -10,6 +10,7 @@ public class AttendanceOfficer_Menu extends javax.swing.JFrame {
     public AttendanceOfficer_Menu(String atdOffID) {
         initComponents();
         this.atdOffID = atdOffID;
+        jLabel1.setText("Welcome, " +atdOffID);
     }
 
     /**
