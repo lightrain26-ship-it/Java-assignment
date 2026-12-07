@@ -177,11 +177,9 @@ public class Schedule{
         
         
         if(roomList.isEmpty()){
-            System.out.println("no");
             return avail;
         }
         
-        System.out.println("got");
         for(Room r: roomList){
             System.out.println("load the room");
             boolean f = true;
