@@ -1,25 +1,16 @@
 package attendoff;
 
 import General.Schedule;
-
-
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 
 public class ScheAtdReport {
     
-    
-    
-    Schedule sche;
+    private Schedule sche;
     private int present = 0;
     private int absent =0;
     private int late = 0;
     
-    
-    public ScheAtdReport(){}
     public ScheAtdReport(Schedule sche){
         this.sche = sche;
     }
@@ -30,7 +21,6 @@ public class ScheAtdReport {
         this.absent = absent;
         this.late = late;
         
-                
     }
     
     //=========================     GETTERS         =================================================================
@@ -51,9 +41,9 @@ public class ScheAtdReport {
     //can be use for both sche and student
     public static double attRate(int present, int total){ //maybe set inside GUI set the present = calcstupresent();?
         try{
-            return (double) present / total * 100;
+            return (double)present / total * 100 ;
         }catch (ArithmeticException e){
-            System.out.println("cannot be divided by zero");
+            System.out.println("zero division detected");
             return 0;
         }
         
@@ -67,28 +57,31 @@ public class ScheAtdReport {
         //attendance per schedule
 
     //calc sche attendance status
-    public ScheAtdReport calcScheAttendance(){
-        List<String> existed = new ArrayList<>();
+    public ScheAtdReport calcScheAttendance(List<Attendance> atdList){
         
-        for(Attendance s : Attendance.getScheduleAttendance(Attendance.loadAtd(), sche.getID())){ //this return 1 scheID with different students
+        int pres =0, abs =0, latee= 0;
+        
+        for(Attendance s : Attendance.getScheduleAttendance(atdList, sche.getID())){ //this return 1 scheID with different students
             
-            //check in case there is a double attendance for 1 schedule
-            if(existed.contains(s.getStudent().getId())){
-                return new ScheAtdReport();
+            if(!s.getSchedule().getID().equals(sche.getID())){
+                continue;
             }
+            
             switch(s.getStatus()){
-                case AttendStats.PRESENT -> present++;
-                case AttendStats.ABSENT -> absent++;
-                case AttendStats.LATE -> late++;
+                case AttendStats.PRESENT -> pres++;
+                case AttendStats.ABSENT -> abs++;
+                case AttendStats.LATE -> latee++;
             }
-            existed.add(s.getStudent().getId());
+            
         }
         
-        return new ScheAtdReport(this.present, this.absent, this.late);
+        return new ScheAtdReport(pres, abs, latee);
     }
     
     public double scheAttRate(){
-        return (double)attRate(present + late, present + absent + late);
+        return attRate(present + late, present + absent + late);
     }
-
+    
+    
+    
 }
