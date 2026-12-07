@@ -90,10 +90,12 @@ public class Attendance{
                 
             }
         }
-        
+        try{
         //lambda expression
         atds.sort(Comparator.comparing(attendance -> attendance.getStudent().getName()));
-        
+        } catch (NullPointerException e) {
+            System.out.println("Cannot sort because student is null");
+        }
         return atds;
     }
     
