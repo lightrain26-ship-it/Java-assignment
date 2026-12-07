@@ -1,33 +1,12 @@
 package attendoff;
 
-import General.MAClass;
+
 import General.ScheStats;
 import General.Schedule;
 import Util.CRUD;
 import Util.FileMenu;
-import Util.WriteFile;
-import attendoff.Booking.BookStats;
 import instructor.AttendanceOfficer;
-import instructor.Repository;
 import instructor.Student;
-import java.io.File;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-
-
-package attendoff;
-
-
-import General.ScheStats;
-import General.Schedule;
-import Util.CRUD;
-import Util.FileMenu;
-import attendoff.Booking.BookStats;
-import instructor.AttendanceOfficer;
 import java.io.File;
 
 import java.time.LocalDate;
@@ -39,15 +18,13 @@ import java.util.List;
 
 public class ManageAttendance {
     private String atdOffID;
-    List<Schedule> scheList ;
-    List<Attendance> atdList ;
+    private List<Schedule> scheList ;
+    private List<Attendance> atdList ;
     public ManageAttendance(String atdOffID){
         this.atdOffID = atdOffID;
         scheList = Schedule.loadSchedule();
         atdList =  Attendance.loadAtd();
     }
-    
-    public ManageAttendance(){}
     
     // This one for generateing new Attendance
    
@@ -70,9 +47,9 @@ public class ManageAttendance {
     public List<Schedule> dispMarkedSche(){
         List<Schedule> ps = new ArrayList<>();
         for(Schedule s : scheList){
-            //if(!s.getClassID().getID().equals(classID)){
-            //    continue;
-            //}
+            if(s.getStatus() != ScheStats.COMPLETED){
+                continue;
+            }
 
             if(isAtdExist(s.getID(),atdList)){
                 ps.add(s);
@@ -82,21 +59,22 @@ public class ManageAttendance {
         return ps;
     }
     
-    public List<Schedule> searchSchedule(String key, String cat){
+    public List<Schedule> searchSchedule(String key, String cat, List<Schedule> sche){
         
          List<Schedule> filtered = new ArrayList<>();
 
             if(key.isEmpty()){
-                return filtered;
+                return sche;
             }
 
-            for(Schedule a : Schedule.loadSchedule()){
+            for(Schedule a : sche){
                 String x = "";
                 switch(cat){
                     case "Instructor" -> x = a.getClassID().getInstructor().getName();
                     case "Discipline" -> x = a.getClassID().getDiscipline();
                     case "Grade" -> x = a.getClassID().getGrade();
-                    case "Status" -> x = a.getStatus().toString();
+                    case "Class Name" -> x = a.getClassID().getClassName();
+                    case "Class ID" -> x = a.getClassID().getID();
                 }
 
                 if (x.trim().toLowerCase().contains(key.trim().toLowerCase())){
@@ -106,17 +84,113 @@ public class ManageAttendance {
             return filtered;
     }
     
+    // ================================ FILTER ============================================================
+    
         public List<Schedule> filterDate(List<Schedule> list, LocalDate sd){
             List<Schedule> filtered = new ArrayList<>();
 
             for(Schedule a : list){
 
-                if(!a.getDate().isEqual(sd)){
+                if(a.getDate().isEqual(sd)){
                     filtered.add(a);
                 }
             }
             return filtered;
         }
+        
+        public List<Schedule> filterALScheAtdRate(List<Schedule> list,List<Attendance> aL, double rate){
+            List<Schedule> sche = new ArrayList<>();
+            for(Schedule s : list){
+                ScheAtdReport ar = new ScheAtdReport(s);
+                ar = ar.calcScheAttendance(aL);
+                if(ar.scheAttRate() >= rate ){
+                    sche.add(s);
+                }
+            }
+            return sche;
+        }
+    public List<Schedule> filterAMScheAtdRate(List<Schedule> list,List<Attendance> aL, double rate){
+            List<Schedule> sche = new ArrayList<>();
+            for(Schedule s : list){
+                ScheAtdReport ar = new ScheAtdReport(s);
+                ar = ar.calcScheAttendance(aL);
+                if(ar.scheAttRate() <= rate ){
+                    sche.add(s);
+                }
+            }
+            return sche;
+        }
+    
+    // ================================ FILTER STUDENT============================================================
+    public List<Student> filterALStudent(List<Student> list, List<Attendance> aL, double rate){
+        List<Student> stud = new ArrayList<>();
+        for(Student s : list){
+            StudAtdReport ar = new StudAtdReport(s);
+            ar = ar.calcStudentAttendance(aL);
+            if(ar.studentAttRate() >= rate ){
+                stud.add(s);
+            }
+        }
+        return stud;
+    }
+    
+    public List<Student> filterAMStudent(List<Student> list, List<Attendance> aL, double rate){
+        List<Student> stud = new ArrayList<>();
+        for(Student s : list){
+            StudAtdReport ar = new StudAtdReport(s);
+            ar = ar.calcStudentAttendance(aL);
+            if(ar.studentAttRate() <= rate ){
+                stud.add(s);
+            }
+        }
+        return stud;
+    }
+    
+    public List<Student> searchStudent(String key, String cat, List<Student> list){
+        List<Student> filtered = new ArrayList<>();
+
+            if(key.isEmpty()){
+                return list;
+            }
+
+            for(Student s : list){
+                String x = "";
+                switch(cat.trim()){
+                    case "Student Name" -> x = s.getName();
+                    case "Student ID" -> x = s.getId();
+                    case "Speciality" -> x = s.getSpeciality();
+                    case "Grade" -> x = s.getGrade();
+                    case"Email" -> x= s.getEmail();
+                }
+
+                if (x.trim().toLowerCase().contains(key.trim().toLowerCase())){
+                    filtered.add(s);
+                }
+            }
+            return filtered;
+    }
+    
+    public List<Attendance> searchStudentAtd(String key, String cat, List<Attendance> list){
+        List<Attendance> filtered = new ArrayList<>();
+        
+         if(key.isEmpty()){
+                return list;
+            }
+
+            for(Attendance s : list){
+                String x = "";
+                switch(cat.trim()){
+                    case "Student Name" -> x = s.getStudent().getName();
+                    case "Student ID" -> x = s.getStudent().getId();
+                }
+
+                if (x.trim().toLowerCase().contains(key.trim().toLowerCase())){
+                    filtered.add(s);
+                }
+            }
+            return filtered;
+    
+    }
     
     //This must be perform in JToggleButton present,late, and absent (Put them in a groupButton)... can also be used to both update and add the attendance
     //or perhaps.. this att is already updaeted one...
@@ -160,7 +234,7 @@ public class ManageAttendance {
         
         
         for(Booking b : Booking.loadBooking()){
-            if(b.getStatus() !=BookStats.COMPLETED){
+            if(!b.getStatus().equals("COMPLETED")){
                 continue;
             }
             
