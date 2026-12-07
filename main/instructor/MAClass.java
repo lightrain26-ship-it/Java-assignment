@@ -4,7 +4,6 @@ package General;
 import Util.CRUD;
 import Util.FileMenu;
 import attendoff.Booking;
-import attendoff.Booking.BookStats;
 
 import instructor.Instructor;
 import java.io.File;
@@ -76,8 +75,12 @@ public class MAClass {
     public LocalDate getEndDate(){ return eDate;}
     public ClassStats getStatus(){return stat;}
     public double getPrice(){return price;}    
-
-    public ClassStats setStatus(ClassStats stat) {this.stat = stat;}
+    //can be change (mutators)
+    public void setMaxStudent(int maxStudent){this.maxStud = maxStudent;}
+    public void setClassName (String name){this.className = name;    }
+    public void setGrade (String grade){this.grade = grade;}
+    //for creating a class base
+    public void setInstructor (Instructor instructor){this.inst = instructor;}
     
     
     //this can be use mainly for set a limitaiton when it hits the max
@@ -86,7 +89,7 @@ public class MAClass {
         List<String> students = new ArrayList<>();
         
         for(Booking b : Booking.loadBooking()){
-            if(!b.getStatus().equals(BookStats.COMPLETED)) {
+            if(!b.getStatus().equals("COMPLETED")) {
                 continue;
             }
             
