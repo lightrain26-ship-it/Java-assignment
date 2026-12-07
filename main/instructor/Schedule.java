@@ -262,8 +262,6 @@ public class Schedule{
         return output;
     }
    
-    
-    
     public static Schedule findSchedule(String id){
         for(Schedule v: loadSchedule()){
             if(v.getID().equals(id)){
@@ -274,33 +272,6 @@ public class Schedule{
         return new Schedule();
     }
     /*
-    @Override
-    public boolean overwrite(Schedule sche){
-        List<Schedule> old = loadSchedule();
-        boolean f = false;
-        
-        String header = "scheID | classID | className | desc | discipline | level | maxStudent | date | timeStart | timeEnd | roomID";
-        List<Schedule> updated = new ArrayList<>();
-        
-        for(Schedule s : old){
-            if(s.getID().equals(sche.getID())){
-                if(s.equals(sche)){
-                    return false; //this is if it has same content, it's no use of opverwritting it, but if u overwrite it it's not a biggie either
-                }
-                updated.add(sche);
-                f = true;
-            } else{
-                updated.add(s);
-            }
-        }
-        
-        if(!f){
-            //this is if the file that need to be overwritten is not found, to know whether the overwrite succesful or not
-            return false;
-        }
-        return overWriteFile(updated, SCHEDULE, header);
-    }
-    */
     
     //sorting all schedules from the earliest schedule to the latest..
     public static void sortScheDateTime(List<Schedule> l) {
