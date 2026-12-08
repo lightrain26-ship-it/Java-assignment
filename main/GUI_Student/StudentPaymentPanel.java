@@ -1,4 +1,4 @@
-package student;
+package GUI_Student;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -124,7 +124,7 @@ public class StudentPaymentPanel extends JPanel {
             for (String[] booking : bookings) {
 
                 if (booking.length == 7
-                        && booking[6].equalsIgnoreCase("Pending Payment")) {
+                        && booking[6].equalsIgnoreCase("Pending")) {
 
                     bookingModel.addElement(
                             booking[0] + " - " + booking[2]

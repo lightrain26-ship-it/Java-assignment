@@ -1,4 +1,4 @@
-package student;
+package GUI_Student;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
