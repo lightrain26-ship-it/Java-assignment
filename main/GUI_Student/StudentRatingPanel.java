@@ -7,16 +7,16 @@ import java.util.List;
 
 public class StudentRatingPanel extends JPanel {
 
-    private StudentRating studentRating;
-    private StudentBooking studentBooking;
+    private student.StudentRating studentRating;
+    private student.StudentBooking studentBooking;
 
     private JTable ratingTable;
     private DefaultTableModel tableModel;
 
     public StudentRatingPanel(String studentID) {
 
-        studentRating = new StudentRating(studentID);
-        studentBooking = new StudentBooking(studentID);
+        studentRating = new student.StudentRating(studentID);
+        studentBooking = new student.StudentBooking(studentID);
 
         setLayout(new BorderLayout(10, 10));
 
