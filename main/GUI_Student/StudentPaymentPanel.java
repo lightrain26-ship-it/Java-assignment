@@ -1,4 +1,4 @@
-package student;
+package GUI_Student;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -7,16 +7,16 @@ import java.util.List;
 
 public class StudentPaymentPanel extends JPanel {
 
-    private StudentPayment studentPayment;
-    private StudentBooking studentBooking;
+    private student.StudentPayment studentPayment;
+    private student.StudentBooking studentBooking;
 
     private JTable paymentTable;
     private DefaultTableModel tableModel;
 
     public StudentPaymentPanel(String studentID) {
 
-        studentPayment = new StudentPayment(studentID);
-        studentBooking = new StudentBooking(studentID);
+        studentPayment = new student.StudentPayment(studentID);
+        studentBooking = new student.StudentBooking(studentID);
 
         setLayout(new BorderLayout(10, 10));
 
@@ -124,7 +124,7 @@ public class StudentPaymentPanel extends JPanel {
             for (String[] booking : bookings) {
 
                 if (booking.length == 7
-                        && booking[6].equalsIgnoreCase("Pending Payment")) {
+                        && booking[6].equalsIgnoreCase("Pending")) {
 
                     bookingModel.addElement(
                             booking[0] + " - " + booking[2]

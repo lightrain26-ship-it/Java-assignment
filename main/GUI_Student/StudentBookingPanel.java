@@ -1,4 +1,4 @@
-package student;
+package GUI_Student;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -7,14 +7,14 @@ import java.util.List;
 
 public class StudentBookingPanel extends JPanel {
 
-    private StudentBooking studentBooking;
+    private student.StudentBooking studentBooking;
 
     private JTable bookingTable;
     private DefaultTableModel tableModel;
 
     public StudentBookingPanel(String studentID) {
 
-        studentBooking = new StudentBooking(studentID);
+        studentBooking = new student.StudentBooking(studentID);
 
         setLayout(new BorderLayout(10, 10));
 

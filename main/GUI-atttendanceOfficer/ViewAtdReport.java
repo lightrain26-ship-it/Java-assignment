@@ -471,7 +471,7 @@ public class ViewAtdReport extends javax.swing.JFrame {
     private void loadStudent(List<Student> students){
         studentContainer.removeAll();
         
-        int i = 0;
+        int i = 1;
         for(Student s : students){
             StudAtdReport ar = new StudAtdReport(s);
             ar = ar.calcStudentAttendance(atdList);

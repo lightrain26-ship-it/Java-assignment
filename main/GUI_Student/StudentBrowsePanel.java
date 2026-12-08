@@ -1,4 +1,4 @@
-package student;
+package GUI_Student;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -7,14 +7,14 @@ import java.util.List;
 
 public class StudentBrowsePanel extends JPanel {
 
-    private StudentBooking studentBooking;
+    private student.StudentBooking studentBooking;
 
     private JTable scheduleTable;
     private DefaultTableModel tableModel;
 
     public StudentBrowsePanel(String studentID) {
 
-        studentBooking = new StudentBooking(studentID);
+        studentBooking = new student.StudentBooking(studentID);
 
         setLayout(new BorderLayout(10, 10));
 
@@ -85,7 +85,7 @@ public class StudentBrowsePanel extends JPanel {
             for (String[] schedule : schedules) {
 
                 String[] cls =
-                        StudentData.findClass(schedule[1]);
+                        student.StudentData.findClass(schedule[1]);
 
                 String className = "Unknown Class";
 
