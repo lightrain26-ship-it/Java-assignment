@@ -23,7 +23,6 @@ public class IssueFacilityProblemForm extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         
         tblIssue.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        
         showTable(facilityProblem.viewComplaint(id));
     }
 

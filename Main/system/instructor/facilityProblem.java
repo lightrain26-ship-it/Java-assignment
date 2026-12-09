@@ -24,59 +24,63 @@ public class facilityProblem {
     }
     
     // HELPER METHOD : Room that is the same with the instructor specialty
-    public static String getRoomIdBySpecialty(String specialty) {
-        if (specialty == null) {
+    public static String getRoomNameBySpecialty(String specialty) {
+        if (specialty == null || specialty.trim().isEmpty()) {
             throw new IllegalArgumentException("Instructor specialty not found.");
         }
 
         switch (specialty) {
-            case "Karate":    return "R001";
-            case "Judo":      return "R002";
-            case "Taekwondo": return "R003";
-            case "MMA":       return "R004";
-            case "MuayThai":  return "R005";
-            case "KungFu":    return "R006";
+            case "Karate":    return "Karate Dojo";
+            case "Judo":      return "Judo Hall";
+            case "Taekwondo": return "Taekwondo Studio";
+            case "MMA":       return "MMA Training Room";
+            case "MuayThai":  return "Muay Thai Gym";
+            case "KungFu":    return "Kung Fu Hall";
             default: throw new IllegalArgumentException("No room found for the specialty: " + specialty);
         }
     }
 
-    public static String getRoomIdByInstructorId(String instructorId) {
+    public static List<String> getRoomIdsBySpecialty(String specialty) {
+        String roomName = getRoomNameBySpecialty(specialty);
+
+        List<String> roomIds = roomEquipment.getRoomIdsByName(roomName);
+        
+        if(roomIds == null || roomIds.isEmpty()) {
+            throw new IllegalArgumentException("No room found for the specialty.");
+        }
+        return roomIds; // Return all roomIds for this specialty
+    }
+
+    public static List<String> getRoomIdsByInstructorId(String instructorId) {
         if (instructorId == null || instructorId.trim().isEmpty()) {
             throw new IllegalArgumentException("Instructor ID cannot be empty.");
         }
 
-        Instructor ins = Instructor.findInst(instructorId.trim());
-        if (ins == null || ins.getId() == null) {
+        Instructor inst = Instructor.findInst(instructorId.trim());
+
+        if (inst == null || inst.getId() == null || inst.getId().trim().isEmpty()) {
             throw new IllegalArgumentException("Instructor not found.");
         }
-
-        String specialty = ins.getSpeciality();
-
-        if (specialty == null || specialty.trim().isEmpty()) {
-            throw new IllegalArgumentException("Instructor specialty not found.");
-        }
-        return getRoomIdBySpecialty(specialty);
+        return getRoomIdsBySpecialty(inst.getSpeciality());
     }
-
 
     public static issue addComplaint(String roomId, String equipmentId, int affected, String reportedBy, String description) {
         if (reportedBy == null || reportedBy.trim().isEmpty()) {
             throw new IllegalArgumentException("Instructor ID cannot be empty.");
         }
+        if (roomId == null || roomId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Room ID cannot be empty.");
+        }
+        roomId = roomId.trim();
 
         // The room must exist
-        roomEquipment.loadRoomEquipment();
-        boolean roomExists = false;
+        String roomName = roomEquipment.getRoomNameById(roomId);
 
-        for (roomEquipment r : roomEquipment.getRoomRow()) {
-            if (r.getRoomId().equals(roomId)) {
-                roomExists = true;
-            }
-        }
-
-        if (!roomExists) {
+        if (roomName == null || roomName.trim().isEmpty()) {
             throw new IllegalArgumentException("Room not found.");
         }
+        
+        roomEquipment.loadRoomEquipment();
 
         int roomAffected = 0; // A room problem always has "0" affected
 

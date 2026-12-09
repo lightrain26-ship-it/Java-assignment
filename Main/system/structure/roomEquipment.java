@@ -117,6 +117,21 @@ public class roomEquipment {
         return null;
     }
 
+    // Get all room IDs using room name (FOR INSTRUCTOR)
+    public static List<String> getRoomIdsByName(String roomName) {
+        List<String[]> rows = CRUD.readFile(ROOMINFO_FILE);
+        List<String> roomIds = new ArrayList<>();
+
+        for (int i = 1; i < rows.size(); i++) {
+            String[] row = rows.get(i);
+
+            if (row[1].trim().equalsIgnoreCase(roomName.trim())) {
+                roomIds.add(row[0].trim());
+            }
+        }
+        return roomIds;
+    }
+
     // Other classes can read the list
     public static ArrayList<roomEquipment> getRoomRow() {
         return rmRows;
