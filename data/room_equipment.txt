@@ -51,5 +51,3 @@ R006 | Kung Fu Hall | EQ021 | 12
 R006 | Kung Fu Hall | EQ022 | 1
 R006 | Kung Fu Hall | EQ023 | 1
 R006 | Kung Fu Hall | EQ024 | 4
-R001 | Karate Dojo | EQ027 | 20
-R006 | Kung Fu Hall | EQ027 | 30
