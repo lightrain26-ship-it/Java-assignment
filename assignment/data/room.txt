@@ -1,8 +1,0 @@
-roomid | name | capacity
-R001 | Karate Dojo | 25
-R002 | Judo Hall | 30
-R003 | Taekwondo Studio | 30
-R004 | MMA Training Room | 30
-R005 | Muay Thai Gym | 24
-R006 | Kung Fu Hall | 20
-R007 | Karate Dojo | 10

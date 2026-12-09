@@ -50,3 +50,40 @@ REC048 | ADD | STU016 | Hugo Martin | Student | ADM001 | 2024-10-21 | N/A | N/A 
 REC049 | ADD | INS012 | Jisoo Kim | Instructor | ADM004 | 2025-02-17 | N/A | N/A | N/A
 REC050 | ADD | STU017 | Nathan Goh | Student | ADM002 | 2025-03-31 | N/A | N/A | N/A
 REC051 | UPDATE | STU017 | Nathan Goh | Student | ADM001 | 2026-02-10 | grade | INTERMEDIATE | ADVANCED
+REC052 | DELETE | ADM030 | Marcus Goh | Administrator | ADM022 | 2026-12-08 | N/A | N/A | N/A
+REC053 | UPDATE | STU007 | Daniel | Student | ADM022 | 2026-12-08 | name | Daniel Tan | Daniel
+REC054 | ADD | INS013 | Selly | Instructor | ADM009 | 2026-12-09 | N/A | N/A | N/A
+REC055 | ADD | INS014 | Billy | Instructor | ADM006 | 2026-12-09 | N/A | N/A | N/A
+REC056 | UPDATE | ADM029 | Yap | Administrator | ADM007 | 2026-12-09 | name | Yap Li Ying | Yap
+REC057 | UPDATE | ADM029 | Yap | Administrator | ADM007 | 2026-12-09 | phone | 0163542784 | 0111111111
+REC058 | UPDATE | ADM029 | Yap | Administrator | ADM007 | 2026-12-09 | dob | 1999-11-17 | 1999-09-09
+REC059 | UPDATE | ADM029 | Yap | Administrator | ADM007 | 2026-12-09 | gender | Female | Male
+REC060 | DELETE | ADM029 | Yap | Administrator | ADM007 | 2026-12-09 | N/A | N/A | N/A
+REC061 | UPDATE | INS003 | Hakim | Instructor | ADM007 | 2026-12-09 | name | Hakim Rahman | Hakim
+REC062 | UPDATE | INS003 | Hakim | Instructor | ADM007 | 2026-12-09 | phone | 0126677889 | 01222222222
+REC063 | UPDATE | INS003 | Hakim | Instructor | ADM007 | 2026-12-09 | dob | 1991-02-14 | 1991-11-14
+REC064 | UPDATE | INS003 | Hakim | Instructor | ADM007 | 2026-12-09 | specialty | Judo | MuayThai
+REC065 | UPDATE | INS003 | Hakim | Instructor | ADM007 | 2026-12-09 | grade | BEGINNER | ADVANCED
+REC066 | UPDATE | ATT003 | Ismail Yusof Aaa | AttendanceOfficer | ADM007 | 2026-12-09 | name | Ismail Yusof | Ismail Yusof Aaa
+REC067 | UPDATE | ATT003 | Ismail Yusof Aaa | AttendanceOfficer | ADM007 | 2026-12-09 | phone | 0124466880 | 0133333333
+REC068 | UPDATE | ATT003 | Ismail Yusof Aaa | AttendanceOfficer | ADM007 | 2026-12-09 | dob | 1990-02-27 | 1990-02-02
+REC069 | UPDATE | FAC004 | Muthu | FacilitiesOfficer | ADM007 | 2026-12-09 | name | Muthu Samy | Muthu
+REC070 | UPDATE | FAC004 | Muthu | FacilitiesOfficer | ADM007 | 2026-12-09 | phone | 0192233445 | 0144444444
+REC071 | UPDATE | FAC004 | Muthu | FacilitiesOfficer | ADM007 | 2026-12-09 | dob | 1986-09-09 | 1986-01-01
+REC072 | UPDATE | MAN003 | Farah | Manager | ADM007 | 2026-12-09 | name | Farah Aziz | Farah
+REC073 | UPDATE | MAN003 | Farah | Manager | ADM007 | 2026-12-09 | phone | 0147788221 | 01999999999
+REC074 | UPDATE | MAN003 | Farah | Manager | ADM007 | 2026-12-09 | dob | 1987-02-17 | 1987-02-02
+REC075 | UPDATE | MAN003 | Farah | Manager | ADM007 | 2026-12-09 | gender | Female | Male
+REC076 | DELETE | ADM028 | Irfan Hakim | Administrator | ADM007 | 2026-12-09 | N/A | N/A | N/A
+REC077 | DELETE | INS002 | Hiroshi Sato | Instructor | ADM007 | 2026-12-09 | N/A | N/A | N/A
+REC078 | DELETE | MAN003 | Farah | Manager | ADM007 | 2026-12-09 | N/A | N/A | N/A
+REC079 | DELETE | ADM009 | Priya Nair | Administrator | ADM007 | 2026-12-09 | N/A | N/A | N/A
+REC080 | DELETE | ATT001 | Hafiz | AttendanceOfficer | ADM007 | 2026-12-09 | N/A | N/A | N/A
+REC081 | DELETE | FAC001 | Priya | FacilitiesOfficer | ADM007 | 2026-12-09 | N/A | N/A | N/A
+REC082 | ADD | STU018 | Lyaya Bibbi | Student | ADM007 | 2026-12-09 | N/A | N/A | N/A
+REC083 | UPDATE | STU001 | Thomas Eddison | Student | ADM007 | 2026-12-09 | name | Thomas | Thomas Eddison
+REC084 | UPDATE | STU001 | Thomas Eddison | Student | ADM007 | 2026-12-09 | phone | 0125689856 | 0188888888
+REC085 | UPDATE | STU001 | Thomas Eddison | Student | ADM007 | 2026-12-09 | dob | 2008-03-13 | 2008-03-03
+REC086 | UPDATE | STU001 | Thomas Eddison | Student | ADM007 | 2026-12-09 | gender | Male | Female
+REC087 | UPDATE | STU001 | Thomas Eddison | Student | ADM007 | 2026-12-09 | grade | ADVANCED | BEGINNER
+REC088 | DELETE | STU017 | Nathan Goh | Student | ADM007 | 2026-12-09 | N/A | N/A | N/A

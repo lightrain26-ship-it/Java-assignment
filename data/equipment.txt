@@ -23,3 +23,4 @@ EQ021 | LED Ceiling Light | 84 | 20 | Electrical
 EQ022 | Digital Timer | 6 | 2 | Electrical
 EQ023 | Water Dispenser | 6 | 2 | Electrical
 EQ024 | CCTV Camera | 24 | 6 | Electrical
+EQ027 | testing | 50 | 15 | Training Gear
