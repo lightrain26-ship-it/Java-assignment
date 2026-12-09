@@ -2,8 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
-//DONEEE
 package GUI.facilityOffice;
 
 import system.facilities_office.*;
@@ -18,8 +16,6 @@ import javax.swing.table.DefaultTableModel;
 public class FacilityProblemsForm extends javax.swing.JFrame {
     private String officerId;
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FacilityProblemsForm.class.getName());
-
     // HELPER METHOD: To fill the table with issue.txt
     private void fillTable(List<issue> list) {
         DefaultTableModel tab = (DefaultTableModel) tblIssue.getModel();
