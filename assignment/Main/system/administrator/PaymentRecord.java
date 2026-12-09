@@ -49,7 +49,7 @@ public class PaymentRecord {
     //Search every field in PaymentRecord (not case sensitive)
     public boolean matches(String keyword) {
         keyword = keyword.toLowerCase();
-        return paymentID.toLowerCase().contains(keyword)
+        return paymentID.contains(keyword)
                 || bookingID.toLowerCase().contains(keyword)
                 || studentID.toLowerCase().contains(keyword)
                 || classID.toLowerCase().contains(keyword)
