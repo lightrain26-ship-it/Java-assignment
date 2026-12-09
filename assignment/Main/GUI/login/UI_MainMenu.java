@@ -1,4 +1,4 @@
-package General;
+package GUI.login;
 
 public class UI_MainMenu extends javax.swing.JFrame {
     
