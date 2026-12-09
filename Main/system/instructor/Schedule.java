@@ -18,27 +18,15 @@ import java.util.List;
 
 
 public class Schedule{
-    //private final String SCHEDULE = "data/classSchedule.txt";
+    //changeable.. cuz my programs depends heavily on date and time.
+    public final static LocalDate DATENOW = LocalDate.of(2026, 12, 3);
+    public final static LocalTime TIMENOW = LocalTime.of(17, 30, 45);
     
-    private final int classInterval = 15;
     private final int slotInterval = 5;
     private final LocalTime OPEN = LocalTime.of(14, 0); //academy starts open time
     private final LocalTime CLOSE = LocalTime.of(21, 0); // academy close time
     private final int MIN_DURATION = 45;
     private final int MAX_DURATION =150;
-    
-    //UPDATE THE CLASS AS WELL DONT FORGETTTTT.. 
-    
-    private String scheID;
-    private LocalTime sTime;
-    private LocalTime eTime;
-    private LocalDate date;
-    private ScheStats status;
-    private MAClass classID;
-    private Room room;
-    
-    
-    private int duration;
     
    // private ArrayList<Schedule> cs = read; // put it inside or outside mybe
    // private ArrayList<Attendance> atts = repo;
@@ -65,28 +53,7 @@ public class Schedule{
     public LocalTime getEndTime(){return eTime;}
     public LocalDate getDate(){return date;}
     
-    public ScheStats getStatus(){
-        LocalDateTime dT = LocalDateTime.of(date, eTime);
-        
-        if(!dT.isAfter(LocalDateTime.now())){
-            return ScheStats.COMPLETED;
-        }
-        
-        return status;
-    }
-   
-    
-    
-    public void setDuration(int duration){ //class duration, this wont be included.. mainly to set the duration in GUI.. later put it in classMA class 
-        this.duration = duration;}
-    public void setStartTime(LocalTime time){this.sTime = time;}
-    public void setEndTime(LocalTime time){this.eTime = time;}
-    public void setDate(LocalDate date){this.date = date;}
-    //public ScheStats setStatus(){
-        
-    //}
-    
-    
+    public ScheStats getStatus(){return status; }    
     /*========================================================================================================================================
                             Hihi THIS IS FOR THE TIME THINGY HANDLING hihhihihi
     */
@@ -181,13 +148,12 @@ public class Schedule{
         
         
         if(roomList.isEmpty()){
-            System.out.println("no");
+            
             return avail;
         }
         
-        System.out.println("got");
         for(Room r: roomList){
-            System.out.println("load the room");
+        
             boolean f = true;
             for(Schedule s : scheList){
                 
