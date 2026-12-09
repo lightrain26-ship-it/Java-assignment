@@ -347,6 +347,12 @@ public class UpdateEquipmentForm extends javax.swing.JFrame {
                     JOptionPane.showMessageDialog(this, "Minimum quantity must be 1 or more.");
                     return;
                 }
+                
+                int total = Integer.parseInt(ttlQtyTxt.getText().trim());
+                if (newMin != oldMin && newMin > total) {
+                    JOptionPane.showMessageDialog(this, "Minimum quantity cannot be more than the total quantity.");
+                    return;
+                }
 
                 // Nothing changed, so there is nothing to save
                 if (newName.equals(oldName) && newMin == oldMin && newCategory.equals(oldCategory)) {

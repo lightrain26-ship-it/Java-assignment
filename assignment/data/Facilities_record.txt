@@ -57,7 +57,3 @@ LOG055 | UPDATE | Issue | IS001 | Air conditioner not cooling | FAC001 | 2026-09
 LOG056 | UPDATE | Issue | IS002 | Crash mats torn at the edges | FAC004 | 2026-09-26 | status | In Progress | Disposed
 LOG057 | UPDATE | Issue | IS003 | Heavy punching bag chain broken | FAC001 | 2026-10-02 | status | In Progress | Disposed
 LOG058 | UPDATE | Issue | IS004 | Ceiling lights flickering | FAC004 | 2026-10-09 | status | In Progress | Resolved
-LOG059 | ADD | Equipment | EQ027 | HAHAHAHAHAHAHAHAH | FAC003 | 2026-12-08 | N/A | N/A | N/A
-LOG060 | UPDATE | Equipment | EQ027 | HAHAHAHAHAHAHAHAHasdasdasjdioasjdoasid | FAC003 | 2026-12-08 | name | HAHAHAHAHAHAHAHAH | HAHAHAHAHAHAHAHAHasdasdasjdioasjdoasid
-LOG061 | UPDATE | Equipment | EQ027 | HAHAHAHAHAHAHAHAHasdasdasjdioasjdoasid | FAC003 | 2026-12-08 | minQty | 5 | 20
-LOG062 | UPDATE | Equipment | EQ027 | HAHAHAHAHAHAHAHAHasdasdasjdioasjdoasid | FAC003 | 2026-12-08 | category | Training Gear | Electrical
