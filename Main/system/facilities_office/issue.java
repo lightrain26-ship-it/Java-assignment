@@ -111,7 +111,7 @@ public class issue {
     // ---------------------------------------------------------------------------------------------------
     // Read the issue.txt file and turn each row into an object
     public static List<issue> loadIssue() {
-        File issueFile = new File("assignment/data", FileMenu.ISSUE);
+        File issueFile = new File("data", FileMenu.ISSUE);
         
         List<String[]> row = CRUD.readFile(issueFile);
         List<issue> issueList = new ArrayList<>();

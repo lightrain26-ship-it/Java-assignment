@@ -11,7 +11,7 @@ import java.util.List;
 // The actions of the logged-in Facilities Officer. Also writes the history rows into Facilities_record.txt.
 public class officerHistory {
     private static final String ROLE = "Facilities Officers";
-    private static final File LOG_FILE = new File("assignment/data", FileMenu.FACILITIESRECORD);
+    private static final File LOG_FILE = new File("data", FileMenu.FACILITIESRECORD);
     private static final String NA = "N/A";
     private final String officerId; // Facilities officer who logged in to the system
 
