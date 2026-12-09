@@ -40,14 +40,6 @@ public class Attendance{
     public AttendStats getStatus(){return stats;    }
     public LocalDateTime getDateTime(){        return dateTime;    }
     public AttendanceOfficer getAtdOff(){return atdOff;}
-    
-    //mutator(setter)
-    public void setStatus(AttendStats stats){        this.stats = stats;    }
-    public void setDateTime(String date){        this.dateTime= LocalDateTime.parse(date);}
-    //;ater just use the findID..
-    public void setAtdOff(AttendanceOfficer id){this.atdOff = id;}
-    
-
            
     
     public static List<Attendance> loadAtd(){
