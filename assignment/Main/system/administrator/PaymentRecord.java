@@ -46,13 +46,17 @@ public class PaymentRecord {
     }
 
     //HELPER METHODS
-    //Search by payment ID, booking ID, student ID or class ID (part of the ID is enough, not case sensitive)
+    //Search every field in PaymentRecord (not case sensitive)
     public boolean matches(String keyword) {
         keyword = keyword.toLowerCase();
         return paymentID.toLowerCase().contains(keyword)
                 || bookingID.toLowerCase().contains(keyword)
                 || studentID.toLowerCase().contains(keyword)
-                || classID.toLowerCase().contains(keyword);
+                || classID.toLowerCase().contains(keyword)
+                || String.format("%.2f", amount).toLowerCase().contains(keyword)
+                || paymentDate.toString().toLowerCase().contains(keyword)
+                || method.toLowerCase().contains(keyword)
+                || status.toLowerCase().contains(keyword);
     }
 
     //One row for the table
