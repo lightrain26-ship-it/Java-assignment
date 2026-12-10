@@ -58,7 +58,7 @@ public class Schedule{
                             Hihi THIS IS FOR THE TIME THINGY HANDLING hihhihihi
     */
     
-    //CREATE A VALIATION WHERE DURATION MUST BE SET FIRST BEFORE CHOOSING THE TIME..
+        //CREATE A VALIATION WHERE DURATION MUST BE SET FIRST BEFORE CHOOSING THE TIME..
     private boolean isFreeSlot(LocalDate sd, LocalDate ed, String instID, LocalTime s1, LocalTime e1, List<Schedule> all){
         
         for(Schedule s : all ){
@@ -67,7 +67,7 @@ public class Schedule{
             }
 
             
-            if(!s.getDate().isBefore(sd) && !s.getDate().isAfter(ed)){
+            if(s.getDate().isBefore(sd) || s.getDate().isAfter(ed)){
                 continue;
             }
             
@@ -83,7 +83,7 @@ public class Schedule{
     //THis one is to obtain the free time slot for the instructor itself..
     public List<String> dispFreeTimeSlot(LocalDate sd, LocalDate ed, String instID, int duration){
         List<String> timeSlot = new ArrayList<>();
-        if (duration <= MIN_DURATION || duration >= MAX_DURATION) {
+        if (duration < MIN_DURATION || duration > MAX_DURATION) {
             return timeSlot;
         }
         //mutable
