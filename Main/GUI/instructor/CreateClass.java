@@ -290,7 +290,7 @@ public class CreateClass extends javax.swing.JFrame {
             return;
         }
         
-        if(!getStartDate().isAfter(LocalDate.now())){
+        if(!getStartDate().isAfter(Schedule.DATENOW)){
             JOptionPane.showMessageDialog(null, "Start date cannot be in the past.");
 
             sdc.setDate(null);
