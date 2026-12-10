@@ -63,15 +63,13 @@ import java.util.List;
 
             //since the concept of being recorded only the that has been marked.. but because the attendance can exist before the class st
             for (Attendance ar : atds){
-
-                if(ar.getSchedule().getDate().isBefore(LocalDate.now())){
-                    records.add(new AttendRecords(
+                records.add(new AttendRecords(
                         ar.getSchedule().getClassID().getClassName(), ar.getSchedule().getClassID().getInstructor().getName(),
                         ar.getSchedule().getClassID().getDiscipline(), ar.getSchedule().getClassID().getGrade(),
                         ar.getStudent().getName(), ar.getStatus(), ar.getSchedule().getDate(),
                         ar.getSchedule().getStartTime()+"-"+ar.getSchedule().getEndTime(),
                         ar.getAtdOff().getName(), ar.getDateTime()));
-                }
+                
 
             }
             return records;
