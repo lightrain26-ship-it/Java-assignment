@@ -12,6 +12,12 @@ import system.util.FileMenu;
 public class StudentAccount extends User{
     private String specialty;
     private String grade;
+    // For DELTEDDDD STUDENTTTTTTTTTTTTNIADFNIADNFU
+    public StudentAccount(String id, String name){
+        super(id, null, name, null, null, null, null, null);
+        this.speciality = null;
+        this.grade = null;
+    }
     
     public StudentAccount(String id, String password, String name, String email, String phone, LocalDate dob, String gender, String specialty, String grade, LocalDate dateJoined) {
         super(id, password, name, email, phone, dob, gender, dateJoined);
