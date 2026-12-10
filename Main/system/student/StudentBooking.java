@@ -21,16 +21,15 @@ public class StudentBooking {
         this.studentID = studentID;
     }
 
-    // CHECK TWO-DAY BOOKING REQUIREMENT
+    // CHECK THAT SCHEDULE IS IN THE FUTURE
     private void validateBookingDate(String date) {
 
         LocalDate scheduledDate = LocalDate.parse(date);
 
-        if (scheduledDate.isBefore(
-                LocalDate.now().plusDays(2))) {
+        if (!scheduledDate.isAfter(LocalDate.now())) {
 
             throw new IllegalArgumentException(
-                    "Bookings must be made at least 2 days before the class.");
+                    "You can only book a schedule in the future.");
         }
     }
 
@@ -50,6 +49,7 @@ public class StudentBooking {
                 continue;
             }
 
+            // CHECK THAT CLASS EXISTS
             String[] cls =
                     StudentData.findClass(schedule[1]);
 
@@ -57,14 +57,17 @@ public class StudentBooking {
                 continue;
             }
 
-            if (!schedule[6].equalsIgnoreCase("ACTIVE")
-                    || !cls[11].equalsIgnoreCase("ACTIVE")) {
-                continue;
-            }
-
+            // DISPLAY ONLY FUTURE SCHEDULES
             try {
-                validateBookingDate(schedule[2]);
-            } catch (IllegalArgumentException e) {
+
+                LocalDate scheduledDate =
+                        LocalDate.parse(schedule[2]);
+
+                if (!scheduledDate.isAfter(LocalDate.now())) {
+                    continue;
+                }
+
+            } catch (Exception e) {
                 continue;
             }
 
@@ -158,10 +161,6 @@ public class StudentBooking {
                     "Schedule not found.");
         }
 
-        if (!schedule[6].equalsIgnoreCase("ACTIVE")) {
-            throw new IllegalStateException(
-                    "Schedule is not available.");
-        }
 
         // VALIDATE SCHEDULE DATE
         validateBookingDate(schedule[2]);
@@ -176,10 +175,6 @@ public class StudentBooking {
                     "Class information not found.");
         }
 
-        if (!cls[11].equalsIgnoreCase("ACTIVE")) {
-            throw new IllegalStateException(
-                    "Class is not active.");
-        }
 
         // CHECK DUPLICATE BOOKING
         if (alreadyBooked(scheID, null)) {
@@ -282,10 +277,6 @@ public class StudentBooking {
                     "You can only select another schedule of the same class.");
         }
 
-        if (!schedule[6].equalsIgnoreCase("ACTIVE")) {
-            throw new IllegalStateException(
-                    "New schedule is not available.");
-        }
 
         // CHECK TWO-DAY REQUIREMENT
         validateBookingDate(schedule[2]);

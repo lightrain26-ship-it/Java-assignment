@@ -35,8 +35,9 @@ public class StudentBrowsePanel extends JPanel {
             "Class ID",
             "Class Name",
             "Date",
-            "Other Details",
-            "Status"
+            "Start Time",
+            "End Time",
+            "Room ID"
         };
 
         tableModel = new DefaultTableModel(columns, 0) {
@@ -94,19 +95,14 @@ public class StudentBrowsePanel extends JPanel {
                     className = cls[1];
                 }
 
-                // Combine schedule columns 3, 4 and 5
-                String otherDetails =
-                        schedule[3] + " | " +
-                        schedule[4] + " | " +
-                        schedule[5];
-
                 Object[] row = {
-                    schedule[0],
-                    schedule[1],
-                    className,
-                    schedule[2],
-                    otherDetails,
-                    schedule[6]
+                    schedule[0],  // Schedule ID
+                    schedule[1],  // Class ID
+                    className,    // Class Name
+                    schedule[2],  // Date
+                    schedule[3],  // Start Time
+                    schedule[4],  // End Time
+                    schedule[5]   // Room ID
                 };
 
                 tableModel.addRow(row);
