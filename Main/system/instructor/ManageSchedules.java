@@ -259,7 +259,7 @@ public class ManageSchedules{
     
     
     public boolean isFuture(LocalDate date){
-        return LocalDate.now().isBefore(date);
+        return Schedule.DATENOW.isBefore(date);
     }
     
     
