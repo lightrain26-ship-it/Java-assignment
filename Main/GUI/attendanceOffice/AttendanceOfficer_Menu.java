@@ -9,6 +9,7 @@ public class AttendanceOfficer_Menu extends javax.swing.JFrame {
     private String atdOffID;
     public AttendanceOfficer_Menu(String atdOffID) {
         initComponents();
+        this.setTitle("Attendance OFficer Main Menu");
         this.atdOffID = atdOffID;
         jLabel1.setText("Welcome, " +atdOffID);
     }
@@ -40,6 +41,7 @@ public class AttendanceOfficer_Menu extends javax.swing.JFrame {
         manageatdbtn.addActionListener(this::manageatdbtnActionPerformed);
 
         viewatdbtn.setText("View Attendance Records");
+        viewatdbtn.addActionListener(this::viewatdbtnActionPerformed);
 
         logoutbtn.setText("Logout");
         logoutbtn.addActionListener(this::logoutbtnActionPerformed);
@@ -109,28 +111,36 @@ public class AttendanceOfficer_Menu extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_viewreportbtnActionPerformed
 
-    // public static void main(String args[]) {
-    //     /* Set the Nimbus look and feel */
-    //     //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-    //     /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-    //      * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-    //      */
-    //     try {
-    //         for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-    //             if ("Nimbus".equals(info.getName())) {
-    //                 javax.swing.UIManager.setLookAndFeel(info.getClassName());
-    //                 break;
-    //             }
-    //         }
-    //     } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-    //         logger.log(java.util.logging.Level.SEVERE, null, ex);
-    //     }
-    //     //</editor-fold>
+    
+    private void viewatdbtnActionPerformed(java.awt.event.ActionEvent evt) {                                           
+        AtdRecord ar = new AtdRecord(atdOffID);
+        ar.setVisible(true);
+        
+        this.dispose();
+    }           
+    
+        public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
 
-    //     /* Create and display the form */
-    //     java.awt.EventQueue.invokeLater(() -> new AttendanceOfficer_Menu("ATT001").setVisible(true));
-    // }
-
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new AttendanceOfficer_Menu("ATT003").setVisible(true));
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
     private javax.swing.JButton logoutbtn;

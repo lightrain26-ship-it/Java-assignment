@@ -305,7 +305,7 @@ public class scheReport_Card extends javax.swing.JPanel {
         instNamelbl.setText(mc.getInstructor().getName());
         timelbl.setText(sche.getStartTime().toString() +"-"+ sche.getEndTime().toString());
         ratelbl.setText(rate);
-        studNumlbl.setText(Integer.toString(mc.countStudent()));
+        studNumlbl.setText(Integer.toString(sche.countStudent(atdList)));
         
     }
     

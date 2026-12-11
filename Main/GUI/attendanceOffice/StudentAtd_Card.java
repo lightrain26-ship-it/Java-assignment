@@ -22,8 +22,6 @@ public class StudentAtd_Card extends javax.swing.JPanel {
     /**
      * Creates new form StudentAtd_Card
      */
-    private StudentAccount student;
-    private String name;
     private Attendance attendance;
     private String atdOffID;
     private ManageAttendance am;
@@ -34,6 +32,7 @@ public class StudentAtd_Card extends javax.swing.JPanel {
         this.atdOffID = atdOffID;
         // I dont need any value using the atdoff inside
         this.am = am;
+        
             
     }
 
@@ -137,7 +136,7 @@ public class StudentAtd_Card extends javax.swing.JPanel {
         
         
         Attendance atd = new Attendance(attendance.getSchedule(), attendance.getStudent(),status, dT, AttendanceOfficer.findAO(atdOffID));
-        
+        System.out.println(AttendanceOfficer.findAO(atdOffID).getName());
         if(!am.markAttendance(atd)){
             JOptionPane.showMessageDialog(null, "Cannot update!");
         }
@@ -148,14 +147,11 @@ public class StudentAtd_Card extends javax.swing.JPanel {
         LocalDateTime dT = LocalDateTime.now();
         
         
-         long start = System.nanoTime();
+         
         Attendance atd = new Attendance(attendance.getSchedule(), attendance.getStudent(),status, dT, AttendanceOfficer.findAO(atdOffID));
         if(!am.markAttendance(atd)){
             JOptionPane.showMessageDialog(null, "Cannot update!");
         }
-        long end = System.nanoTime();
-
-System.out.println("Load time: " + (end - start) / 1_000_000.0 + " ms");
              
     }//GEN-LAST:event_absTbutActionPerformed
 

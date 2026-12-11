@@ -2,7 +2,7 @@ package GUI.attendanceOffice;
 
 
 import system.instructor.Schedule;
-import system.attendance_office.ManageAttendance;
+import system.attendance_office.*;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.time.LocalDate;
@@ -22,13 +22,14 @@ public class AtdSchedule extends javax.swing.JFrame {
     private ManageAttendance ma;
     private List<Schedule> marked;
     private List<Schedule> notMarked;
+    private List<Booking> booking;
     
     public AtdSchedule(String atdOffID) {
         
         initComponents();
-        
+        this.setTitle("View Attendance Schedules");
         ma = new ManageAttendance(atdOffID);
-        
+        this.booking = Booking.loadBooking();
         this.atdOffID = atdOffID;
         marked = ma.dispMarkedSche();
         notMarked = ma.dispNeedtoMarkSche();
@@ -378,7 +379,7 @@ public class AtdSchedule extends javax.swing.JFrame {
         }
         
         for(Schedule s : sche){
-            schePanel = new DispSchedule(s, atdOffID);
+            schePanel = new DispSchedule(s, atdOffID, ma, booking);
             schePanel.setInfo();
             
             updtAtdContainer.add(schePanel);
@@ -400,7 +401,7 @@ public class AtdSchedule extends javax.swing.JFrame {
         }
         
         for(Schedule s : sche){
-            schePanel = new DispSchedule(s, atdOffID);
+            schePanel = new DispSchedule(s, atdOffID, ma, booking);
             
             markAtdContainer.add(schePanel);
             i++;

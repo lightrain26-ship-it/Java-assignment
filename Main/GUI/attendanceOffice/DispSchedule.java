@@ -1,9 +1,11 @@
 package GUI.attendanceOffice;
 
 
+import system.instructor.Schedule;
 import system.instructor.*;
-import system.attendance_office.ManageAttendance;
+import system.attendance_office.*;
 import java.awt.Window;
+import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
@@ -27,10 +29,13 @@ public class DispSchedule extends javax.swing.JPanel {
     
     private Schedule sche;
     private String atdOffID;
+    private ManageAttendance ma;
+    private List<Booking> booking;
     
-    public DispSchedule(Schedule sche, String atdOffID) {
+    public DispSchedule(Schedule sche, String atdOffID, ManageAttendance ma, List<Booking> booking) {
         initComponents();
-        
+        this.booking = booking;
+        this.ma = ma;
         this.atdOffID  = atdOffID;
         this.sche = sche;
         setInfo();
@@ -254,14 +259,13 @@ public class DispSchedule extends javax.swing.JPanel {
 
     private void markAtdbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_markAtdbtnActionPerformed
         //maybe check for the date, it must be within 2 days period, more than that ccannot mark the attendance
-        
-        ManageAttendance manage = new ManageAttendance(atdOffID);
-        if(!manage.generateAtd(sche.getID())){
+
+        if(!ma.generateAtd(sche.getID())){
             JOptionPane.showMessageDialog(null, "Failed to generate attendance");
         }
         
-        MarkAtd ma  = new MarkAtd(sche, atdOffID);
-        ma.setVisible(true);
+        MarkAtd mark  = new MarkAtd(sche, atdOffID);
+        mark.setVisible(true);
         
         
         
@@ -285,7 +289,7 @@ public class DispSchedule extends javax.swing.JPanel {
         gradelbl.setText(mc.getGrade());
         instNamelbl.setText(mc.getInstructor().getName());
         timelbl.setText(sche.getStartTime().toString() +"-"+ sche.getEndTime().toString());
-        studNumlbl.setText(Integer.toString(mc.countStudent()));
+        studNumlbl.setText(Integer.toString(sche.countBookedStudent(booking)));
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

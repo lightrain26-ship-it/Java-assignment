@@ -22,7 +22,7 @@ public class ScheAtdReport_UI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ScheAtdReport_UI.class.getName());
 
-    private ScheAtdReport aR;
+    private AtdReport aR;
     private Schedule sche;
     private List<Attendance> atdList;
     private String atdOffID;
@@ -32,6 +32,7 @@ public class ScheAtdReport_UI extends javax.swing.JFrame {
     public ScheAtdReport_UI(Schedule sche, List<Attendance> atdList, String atdOffID) {
         initComponents();
         this.getContentPane().setBackground(Color.white);
+        this.setTitle("Schedule Attendance Report");
         this.sche = sche;
         this.atdList = atdList;
         this.atdOffID = atdOffID;
@@ -321,9 +322,9 @@ public class ScheAtdReport_UI extends javax.swing.JFrame {
     
     private void setAtd(){
         try{
-            aR = new ScheAtdReport(sche);
+            aR = new AtdReport();
             // INitializing new object that contains the number of attendances any others.
-            ScheAtdReport calc = aR.calcScheAttendance(atdList); 
+            AtdReport calc = aR.calcAttendance(Attendance.getScheduleAttendance(atdList,sche.getID())); 
             int present = calc.getPresent();
             int absent = calc.getAbsent();
             int late = calc.getLate();
@@ -338,7 +339,7 @@ public class ScheAtdReport_UI extends javax.swing.JFrame {
             
             DecimalFormat df = new DecimalFormat("0.00");
             
-            double rate = calc.scheAttRate();
+            double rate = calc.ScheAttRate();
             atdRate.setText(df.format(rate)+"%");
 
             if(rate > 80.0){

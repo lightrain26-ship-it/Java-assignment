@@ -1,7 +1,7 @@
 package GUI.attendanceOffice;
 
 
-import system.attendance_office.StudAtdReport;
+import system.attendance_office.AtdReport;
 
 import system.attendance_office.Attendance;
 
@@ -16,7 +16,7 @@ public class StudAtdReport_UI extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StudAtdReport_UI.class.getName());
 
     
-    private StudAtdReport aR;
+    private AtdReport aR;
     private  StudentAccount student;
     private List<Attendance> atdList;
     private String atdOffID;
@@ -25,6 +25,7 @@ public class StudAtdReport_UI extends javax.swing.JFrame {
     public StudAtdReport_UI(StudentAccount student, List<Attendance> atdList, String atdOffID) {
         this.atdOffID = atdOffID;
         initComponents();
+        this.setTitle("Student Attendance Report");
         this.getContentPane().setBackground(Color.white);
         
         
@@ -306,9 +307,9 @@ public class StudAtdReport_UI extends javax.swing.JFrame {
     }
     
     private void setAtd(){
-        aR = new StudAtdReport(student);
-        // INitializing new object that contains the number of attendances any others.
-        StudAtdReport calc = aR.calcStudentAttendance(atdList); 
+        AtdReport ar = new AtdReport();
+        AtdReport calc = ar.calcAttendance(Attendance.getStudentAttendance(atdList, student.getId()));
+            
         int present = calc.getPresent();
         int absent = calc.getAbsent();
         int late = calc.getLate();
@@ -321,7 +322,7 @@ public class StudAtdReport_UI extends javax.swing.JFrame {
         totalStulbl.setText(Integer.toString(totalStudent));
         
         DecimalFormat df = new DecimalFormat("0.00");
-        double rate = calc.studentAttRate();
+        double rate = calc.StudentAttRate();
         atdRate.setText(df.format(rate)+"%");
         
         if(rate > 80.0){

@@ -24,14 +24,17 @@ public class MarkAtd extends javax.swing.JFrame {
     private Schedule sche;
     private String atdOffID;
     private List<Attendance> atds;
+    private ManageAttendance ma;
     
     public MarkAtd(Schedule sche, String atdOffID) {
         initComponents();
+        this.setTitle("Mark Student Attendance");
         this.sche = sche;
         this.atdOffID = atdOffID;
         
+       this.ma = new ManageAttendance(atdOffID);
         //get all information need to be loaded.. later change to Attendance
-         atds = Attendance.getScheduleAttendance(Attendance.loadAtd(), sche.getID());
+         atds = Attendance.getScheduleAttendance(ma.getAtd(), sche.getID());
         setInfo();
         loadStudent(atds);
     }
@@ -91,7 +94,7 @@ public class MarkAtd extends javax.swing.JFrame {
         dtlbl.setText("Date, time");
         dtlbl.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
-        catbox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Student ID", "Student Name" }));
+        catbox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Student Name", "Student ID" }));
 
         searchtxt.setForeground(new java.awt.Color(204, 204, 204));
         searchtxt.setText("Type to Search");
@@ -168,6 +171,7 @@ public class MarkAtd extends javax.swing.JFrame {
     }//GEN-LAST:event_backbtnActionPerformed
 
     private void searchbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchbtnActionPerformed
+        long start = System.nanoTime();
         String key = searchtxt.getText();
         String cat = catbox.getSelectedItem().toString();
         if((key.isBlank() || key.equals("Type to Search"))){
@@ -176,7 +180,6 @@ public class MarkAtd extends javax.swing.JFrame {
             return;
         }
         
-        ManageAttendance ma = new ManageAttendance(atdOffID);
         List<Attendance> atdList = ma.searchStudentAtd(key, cat, atds);
         
         if(atdList.isEmpty()){
@@ -185,6 +188,8 @@ public class MarkAtd extends javax.swing.JFrame {
             return;
         }
         loadStudent(atdList);
+        System.out.println("Preferred size: " +
+    (System.nanoTime() - start) / 1_000_000 + " ms");
     }//GEN-LAST:event_searchbtnActionPerformed
 
     private void searchtxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchtxtActionPerformed
@@ -210,10 +215,11 @@ public class MarkAtd extends javax.swing.JFrame {
     }//GEN-LAST:event_searchtxtFocusLost
     
     private void loadStudent(List<Attendance> atds){
+        studentContainer.removeAll();
         try{
             int i=1;
             //need to reduce the load cuz this constructor will always load the list, so instead of each panel load 1 time, just pass it through will make it much faster
-            ManageAttendance ma = new ManageAttendance(atdOffID);
+            
             for(Attendance a : atds){
                 studPanel = new StudentAtd_Card(a, atdOffID,ma);
 
@@ -234,6 +240,8 @@ public class MarkAtd extends javax.swing.JFrame {
         catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Attendnance is empty, cannot mark students' attendance.");
         }
+        studentContainer.revalidate();
+        studentContainer.repaint();
         //resizeable container...
         
         

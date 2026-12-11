@@ -270,6 +270,8 @@ public class AtdRecord extends javax.swing.JFrame {
 
     private void backbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backbtnActionPerformed
         AttendanceOfficer_Menu aom = new AttendanceOfficer_Menu(atdOffID);
+                aom.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_backbtnActionPerformed
     
     //load it through the constructor of this JFrame
@@ -281,7 +283,7 @@ public class AtdRecord extends javax.swing.JFrame {
         // Add each value, parse it into the table...
         for(AttendRecords ar : recordList){
             //TODO: NEED TO Check is getclass() or getClassID
-            dtm.addRow(new Object[]{i,ar.getClass(), ar.getClassName(),ar.getInst(), ar.getDisc(), ar.getGrade(), 
+            dtm.addRow(new Object[]{i,ar.getClassID(), ar.getClassName(),ar.getInst(), ar.getDisc(), ar.getGrade(), 
             ar.getStu(), ar.getStat(), ar.getScheDate(),ar.getScheTime(), ar.getAttendOff(), ar.getDT()});
             i++;
         }   
