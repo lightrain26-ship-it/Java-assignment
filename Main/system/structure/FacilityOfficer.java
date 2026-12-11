@@ -19,8 +19,11 @@ public class FacilityOfficer extends User {
         super(userID, password, name, email, phone, dob, gender, dateJoined);
         this.role = role;
     }
-
-    public FacilityOfficer() {};
+//no information, since it has been deleted already :(
+    public FacilityOfficer(String id, String name){
+        super(id, null,name, null,null,null,null,null);
+        
+    };
 
   
     // any setter method?
@@ -63,8 +66,9 @@ public class FacilityOfficer extends User {
                 return l; // returns a complete Facility Officer object
             }
         }
-
-        return new FacilityOfficer();
+        
+        LogRecord lr = LogRecord.findDeleted(id);
+        return new FacilityOfficer(lr.getAccountID(), lr.getAccountName());
     }
         @Override
     public String getRole() {

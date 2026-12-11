@@ -22,7 +22,11 @@ public class Instructor extends User{
         this.grade = grade;
         this.role = role;
     }
-    public Instructor(){};
+    //no information, since it has been deleted already :(
+    public Instructor(String id, String name){
+        super(id, null,name, null,null,null,null,null);
+    }
+    
     public String getRole(){return role;}
     public String getSpeciality(){return speciality;}
     public String getGrade(){return grade;}
@@ -56,7 +60,8 @@ public class Instructor extends User{
                 return l; //returns a student information FULL 
             }
         }
-        return new Instructor();
+        LogRecord lr = LogRecord.findDeleted(id);
+        return new Instructor(lr.getAccountID(), lr.getAccountName());
     }
     
     @Override

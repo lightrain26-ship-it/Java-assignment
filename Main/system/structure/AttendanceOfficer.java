@@ -19,10 +19,11 @@ public class AttendanceOfficer extends User{
         super(userID, password, name,email,phone,dob,gender,dateJoined);
         this.role = role;
     }
-    public AttendanceOfficer(){};
+    //no information, since it has been deleted already :(
+    public AttendanceOfficer(String id, String name){
+        super(id, null,name, null,null,null,null,null);
+    }
     
-
-    //any setter method?
     
     
     
@@ -56,7 +57,8 @@ public class AttendanceOfficer extends User{
                 return l; //returns a student information FULL 
             }
         }
-        return new AttendanceOfficer();
+        LogRecord lr = LogRecord.findDeleted(id);
+        return new AttendanceOfficer(lr.getAccountID(), lr.getAccountName());
     }
         @Override
     public String getRole() {
