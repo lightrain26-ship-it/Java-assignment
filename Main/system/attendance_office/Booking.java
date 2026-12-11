@@ -12,20 +12,23 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import system.instructor.Schedule;
 
 public class Booking {
     private String bookingID;
-    private StudentAccount student;
-    private MAClass classID;
+    private String student;
+    private String classID;
     private LocalDate bookingDate;
     private LocalDate scheduledDate;
     private String status;
+    private String scheID;
     
     public Booking(){}
     
     // Constructor
-    public Booking(String bookingID, StudentAccount student, MAClass classID, LocalDate bookingDate, LocalDate scheduledDate, String status) {
+    public Booking(String bookingID, String student, String classID, String scheID, LocalDate bookingDate, LocalDate scheduledDate, String status) {
         this.bookingID = bookingID;
+        this.scheID = scheID;
         this.student = student;
         this.classID = classID;
         this.bookingDate = bookingDate;
@@ -36,12 +39,10 @@ public class Booking {
     // Getters
     public String getBookingID(){return bookingID;}
 
-    public StudentAccount getStudent(){return student;}
-
-    public MAClass getClassID(){return classID;}
-
+    public String getStudent(){return student;}
+    public String getClassID(){return classID;}
     public LocalDate getBookingDate(){return bookingDate;}
-
+    public String getScheID(){return scheID;}
     public LocalDate getScheduledDate(){return scheduledDate;}
 
     public String getStatus(){return status;}
@@ -55,8 +56,8 @@ public class Booking {
 
         try {
             for (String[] b : read) {
-                bookings.add(new Booking(b[0],StudentAccount.findStudent(b[1]),MAClass.findClass(b[2]),
-                    LocalDate.parse(b[3]),LocalDate.parse(b[4]),b[5].toUpperCase()));
+                bookings.add(new Booking(b[0],b[1],b[2],b[3],
+                    LocalDate.parse(b[4]),LocalDate.parse(b[5]),b[6]));
             }
 
         } catch (ArrayIndexOutOfBoundsException e) {
@@ -75,14 +76,4 @@ public class Booking {
         return bookings;
     }
 
-    
-    public static Booking findID(String id) {
-        for (Booking b : Booking.loadBooking()) {
-            if (b.getBookingID().equals(id)) {
-                return b;
-            }
-        }
-
-        return new Booking();
-    }
 }

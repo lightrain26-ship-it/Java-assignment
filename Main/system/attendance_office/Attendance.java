@@ -58,13 +58,13 @@ public class Attendance{
                 atds.add(new Attendance(Schedule.findSchedule(a[0]), StudentAccount.findStudent(a[1]), status, dT, AttendanceOfficer.findAO(a[4])));
             }
         } catch (ArrayIndexOutOfBoundsException e){
-            System.out.println("Array Index Out Of Bound occurs");
+            System.out.println("Array Index Out Of Bound occurs, attendance");
         } catch(DateTimeParseException e){
-            System.out.println("Invalid parsing the time format");
+            System.out.println("Invalid parsing the time format, attendance");
         } catch (NullPointerException e){
             System.out.println("There is Null value");
         } catch (IllegalArgumentException e){
-            System.out.println("Illegal Argument Excpeiton"); //for my enum
+            System.out.println("Illegal Argument Excpeiton, attendance"); //for my enum
         }
         return atds;
     }
@@ -73,20 +73,25 @@ public class Attendance{
     public static List<Attendance> getScheduleAttendance(List<Attendance> all, String scheID){
         List<Attendance> atds = new ArrayList<>();  
         List<String> dup = new ArrayList<>();
+        List<String> real = new ArrayList<>();
+        
         for(Attendance a : all){
             if(!a.getSchedule().getID().equals(scheID)){
                 continue;
             }
-            if(!dup.contains(a.getStudent().getId())){
-                atds.add(a);
+            if(real.contains(a.getStudent().getId())){
                 dup.add(a.getStudent().getId());
+                continue;
             }
+            atds.add(a);
+            real.add(a.getStudent().getId());
             
         }
         if(!dup.isEmpty()){
             for(String s : dup){
                 System.out.println("Duplicate: " + s);
             }
+            System.out.println("Total :" + dup.size());
         }
         
         //lambda expression
@@ -101,22 +106,27 @@ public class Attendance{
     
     //returns one STUDENT with MANY SCHEDULES
     public static List<Attendance> getStudentAttendance(List<Attendance> all, String studentID){
-        List<String> dup = new ArrayList<>();
+        List<String> dup = new ArrayList<>(); // if there is a duplicate exist in real.. it will be added here
         List<Attendance> stuAtt = new ArrayList<>();
+        List<String> real = new ArrayList<>(); //THIS one is for the real value wihtout duplicate
         
         for(Attendance a : all){
             if(!a.getStudent().getId().equals(studentID)){
                 continue;
             }
-            if(dup.contains(a.getSchedule().getID())){
-                stuAtt.add(a);
+            if(real.contains(a.getSchedule().getID())){
+                
                 dup.add(a.getSchedule().getID());
+                continue;
             }
+            real.add(a.getSchedule().getID());
+            stuAtt.add(a);
         }
         if(!dup.isEmpty()){
             for(String s : dup){
                 System.out.println("Duplicate: " + s);
             }
+            System.out.println("Total :" + dup.size());
         }
         return stuAtt;
     }

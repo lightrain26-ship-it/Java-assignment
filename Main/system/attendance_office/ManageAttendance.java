@@ -26,6 +26,9 @@ public class ManageAttendance {
         atdList =  Attendance.loadAtd();
     }
     
+    public List<Attendance> getAtd(){
+        return atdList;
+    }
     // This one for generateing new Attendance
    
     public List<Schedule> dispNeedtoMarkSche(){
@@ -39,7 +42,7 @@ public class ManageAttendance {
                 fs.add(s);
             }
         }
-        
+        Schedule.sortScheDateTime(fs);
         return fs;
     }
     
@@ -55,7 +58,7 @@ public class ManageAttendance {
                 ps.add(s);
             }
         }
-                
+        Schedule.sortScheDateTime(ps);       
         return ps;
     }
     
@@ -81,6 +84,8 @@ public class ManageAttendance {
                     filtered.add(a);
                 }
             }
+            
+            Schedule.sortScheDateTime(sche);
             return filtered;
     }
     
@@ -98,12 +103,12 @@ public class ManageAttendance {
             return filtered;
         }
         
-        public List<Schedule> filterALScheAtdRate(List<Schedule> list,List<Attendance> aL, double rate){
+               public List<Schedule> filterALScheAtdRate(List<Schedule> list,List<Attendance> aL, double rate){
             List<Schedule> sche = new ArrayList<>();
             for(Schedule s : list){
-                ScheAtdReport ar = new ScheAtdReport(s);
-                ar = ar.calcScheAttendance(aL);
-                if(ar.scheAttRate() >= rate ){
+                AtdReport ar = new AtdReport();
+                ar = ar.calcAttendance(Attendance.getScheduleAttendance(aL,s.getID())); 
+                if(ar.ScheAttRate() >= rate ){
                     sche.add(s);
                 }
             }
@@ -112,9 +117,9 @@ public class ManageAttendance {
     public List<Schedule> filterAMScheAtdRate(List<Schedule> list,List<Attendance> aL, double rate){
             List<Schedule> sche = new ArrayList<>();
             for(Schedule s : list){
-                ScheAtdReport ar = new ScheAtdReport(s);
-                ar = ar.calcScheAttendance(aL);
-                if(ar.scheAttRate() <= rate ){
+                AtdReport ar = new AtdReport();
+                ar = ar.calcAttendance(Attendance.getScheduleAttendance(aL,s.getID())); 
+                if(ar.ScheAttRate() <= rate ){
                     sche.add(s);
                 }
             }
@@ -125,9 +130,9 @@ public class ManageAttendance {
     public List<StudentAccount> filterALStudent(List<StudentAccount> list, List<Attendance> aL, double rate){
         List<StudentAccount> stud = new ArrayList<>();
         for(StudentAccount s : list){
-            StudAtdReport ar = new StudAtdReport(s);
-            ar = ar.calcStudentAttendance(aL);
-            if(ar.studentAttRate() >= rate ){
+            AtdReport ar = new AtdReport();
+            ar = ar.calcAttendance(Attendance.getStudentAttendance(aL, s.getId()));
+            if(ar.StudentAttRate() >= rate ){
                 stud.add(s);
             }
         }
@@ -137,9 +142,9 @@ public class ManageAttendance {
     public List<StudentAccount> filterAMStudent(List<StudentAccount> list, List<Attendance> aL, double rate){
         List<StudentAccount> stud = new ArrayList<>();
         for(StudentAccount s : list){
-            StudAtdReport ar = new StudAtdReport(s);
-            ar = ar.calcStudentAttendance(aL);
-            if(ar.studentAttRate() <= rate ){
+            AtdReport ar = new AtdReport();
+            ar = ar.calcAttendance(Attendance.getStudentAttendance(aL, s.getId()));
+            if(ar.StudentAttRate() <= rate ){
                 stud.add(s);
             }
         }
@@ -231,10 +236,12 @@ public class ManageAttendance {
     public boolean generateAtd(String scheID){
         
         List<String[]> atds = new ArrayList<>();
-        
+        if(isAtdExist(scheID, atdList)){
+            return true;
+        }
         
         for(Booking b : Booking.loadBooking()){
-            if(!b.getStatus().equals("COMPLETED")){
+            if(!b.getStatus().equalsIgnoreCase("CONFIRMED")){
                 continue;
             }
             
@@ -244,20 +251,16 @@ public class ManageAttendance {
                 }
                 
                 //cross check in case it has existed before.. just a guard..
-                if(isAtdExist(s.getID(), atdList)){
-                    return false;
-                }
-                
-                if(s.getClassID().getID().equals(b.getClassID().getID())){
-                    
+
+                if(s.getID().equals(b.getScheID())){
                     //uhh I think better to use string cuz I only wanna add the value...
-                    String[] x = {s.getID(), b.getStudent().getId(), AttendStats.ABSENT.toString(),
+                    String[] x = {s.getID(), b.getStudent(), AttendStats.ABSENT.toString(),
                         LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")), atdOffID };
                     atds.add(x);
                 }
             }
         }
-        
+        System.out.println("Size: " + atds.size());
         if(!atds.isEmpty()){
             
             for(String[] a: atds){
@@ -265,10 +268,10 @@ public class ManageAttendance {
                 CRUD.addRecord("Attendance Officers", new File("data",FileMenu.ATTENDANCE), a);
         
             }
-        
+                    System.out.println("return true");
             return true;
         }
-        
+        System.out.println("Return false");
         return  false;
     }
     
@@ -281,4 +284,6 @@ public class ManageAttendance {
         }
         return false;
     }
+
+
 }

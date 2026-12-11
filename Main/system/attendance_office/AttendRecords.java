@@ -19,12 +19,14 @@ import java.util.List;
         private String grade;
         private String attendOff;
         private LocalDateTime dT;
-
+        private String classID;
+        
         public AttendRecords(){};
 
-        public AttendRecords(String className, String inst, String disc, String grade, String stu,
+        public AttendRecords(String classID,String className, String inst, String disc, String grade, String stu,
                 AttendStats stat, LocalDate scheDate, String scheTime, String attendOff, LocalDateTime dT){
             this.scheDate = scheDate;
+            this.classID = classID;
             this.scheTime = scheTime;
             this.grade = grade;
             this.attendOff = attendOff;
@@ -38,7 +40,7 @@ import java.util.List;
 
         public String getClassName(){return className;}
         public String getInst(){return instructor;}
-
+        public String getClassID(){return classID;}
         public String getDisc(){return discipline;}
 
         public String getGrade(){return grade;}
@@ -63,7 +65,7 @@ import java.util.List;
 
             //since the concept of being recorded only the that has been marked.. but because the attendance can exist before the class st
             for (Attendance ar : atds){
-                records.add(new AttendRecords(
+                records.add(new AttendRecords(ar.getSchedule().getClassID().getID(),
                         ar.getSchedule().getClassID().getClassName(), ar.getSchedule().getClassID().getInstructor().getName(),
                         ar.getSchedule().getClassID().getDiscipline(), ar.getSchedule().getClassID().getGrade(),
                         ar.getStudent().getName(), ar.getStatus(), ar.getSchedule().getDate(),
