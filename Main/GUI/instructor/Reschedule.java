@@ -1,10 +1,10 @@
 
-package Instructor_UI;
+package GUI.instructor;
 
-import General.ManageSchedules;
-import General.Room;
-import General.ScheError;
-import General.Schedule;
+import system.instructor.ManageSchedules;
+import system.util.Room;
+import system.instructor.ScheError;
+import system.instructor.Schedule;
 import java.awt.Window;
 import java.time.LocalDate;
 import java.time.LocalTime;

@@ -395,9 +395,9 @@ public class ManageAdminAccountDialog extends javax.swing.JDialog {
         gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 10);
         updateAdminAccountPanel.add(updateDeleteGenderLabel, gridBagConstraints);
 
-        searchTxtField.setMaximumSize(new java.awt.Dimension(200, 22));
-        searchTxtField.setMinimumSize(new java.awt.Dimension(200, 22));
-        searchTxtField.setPreferredSize(new java.awt.Dimension(200, 22));
+        searchTxtField.setMaximumSize(new java.awt.Dimension(200, 26));
+        searchTxtField.setMinimumSize(new java.awt.Dimension(200, 26));
+        searchTxtField.setPreferredSize(new java.awt.Dimension(200, 26));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;

@@ -15,7 +15,7 @@ public class StudentAccount extends User{
     // For DELTEDDDD STUDENTTTTTTTTTTTTNIADFNIADNFU
     public StudentAccount(String id, String name){
         super(id, null, name, null, null, null, null, null);
-        this.speciality = null;
+        this.specialty = null;
         this.grade = null;
     }
     

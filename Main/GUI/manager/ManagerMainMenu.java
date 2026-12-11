@@ -147,7 +147,7 @@ public class ManagerMainMenu extends javax.swing.JFrame {
         staffNavPanel.setLayout(new java.awt.GridBagLayout());
 
         staffoption1But.setBackground(new java.awt.Color(204, 255, 255));
-        staffoption1But.setText(" 1. Serach Manger's own Record");
+        staffoption1But.setText(" 1. Manger's own Record");
         staffoption1But.addActionListener(this::staffoption1ButActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;

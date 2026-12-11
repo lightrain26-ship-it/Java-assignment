@@ -1,27 +1,4 @@
 staffID | password | role | name | email | phone | dob | gender | dateJoined
 ADM001 | admin001 | Administrator | Max | ADM001@mail.sda.edu.my | 0126478909 | 1994-01-12 | Male | 2013-06-08
 ADM002 | admin002 | Administrator | Nurul Huda | ADM002@mail.sda.edu.my | 0134455667 | 1992-03-30 | Female | 2016-04-12
-ADM003 | admin003 | Administrator | James | ADM003@mail.sda.edu.my | 0100178767 | 1995-05-20 | Male | 2026-11-08
-ADM004 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A
-ADM005 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A
-ADM006 | admin006 | Administrator | David | ADM006@mail.sda.edu.my | 0815484846 | 1995-08-30 | Male | 2026-12-04
-ADM007 | admin007 | Administrator | Aisyah Rahman | ADM007@mail.sda.edu.my | 0114332181 | 1998-07-02 | Female | 2019-02-07
-ADM008 | admin008 | Administrator | Lim Wei Jie | ADM008@mail.sda.edu.my | 0138386379 | 1988-01-25 | Male | 2024-03-23
-ADM010 | admin010 | Administrator | Tan Mei Ling | ADM010@mail.sda.edu.my | 0186184959 | 1986-12-03 | Female | 2014-04-25
-ADM011 | admin011 | Administrator | Muhammad Faiz | ADM011@mail.sda.edu.my | 0143164752 | 1991-06-07 | Male | 2022-05-23
-ADM012 | admin012 | Administrator | Chong Kar Wai | ADM012@mail.sda.edu.my | 0118327648 | 1987-11-11 | Male | 2025-01-08
-ADM013 | admin013 | Administrator | Siti Aminah | ADM013@mail.sda.edu.my | 01064139537 | 1992-11-15 | Female | 2015-05-05
-ADM014 | admin014 | Administrator | Ravi Kumar | ADM014@mail.sda.edu.my | 01396965328 | 1995-02-25 | Male | 2016-02-05
-ADM015 | admin015 | Administrator | Ong Hui Min | ADM015@mail.sda.edu.my | 01291669784 | 1997-01-22 | Female | 2019-09-25
-ADM016 | admin016 | Administrator | Daniel Lee | ADM016@mail.sda.edu.my | 01414627048 | 1985-09-04 | Male | 2025-05-27
-ADM017 | admin017 | Administrator | Nur Izzati | ADM017@mail.sda.edu.my | 0192528809 | 1990-08-01 | Female | 2013-06-27
-ADM018 | admin018 | Administrator | Kevin Teoh | ADM018@mail.sda.edu.my | 0140391171 | 1997-03-05 | Male | 2025-09-06
-ADM019 | admin019 | Administrator | Farah Nadia | ADM019@mail.sda.edu.my | 01438346578 | 1994-02-08 | Female | 2018-02-11
-ADM020 | admin020 | Administrator | Arjun Pillai | ADM020@mail.sda.edu.my | 0109301031 | 1981-06-03 | Male | 2020-04-09
-ADM021 | admin021 | Administrator | Wong Jia Hui | ADM021@mail.sda.edu.my | 0188299737 | 1993-04-04 | Female | 2015-07-12
-ADM022 | admin022 | Administrator | Hafizuddin | ADM022@mail.sda.edu.my | 01770106513 | 1986-04-18 | Male | 2019-03-14
-ADM023 | admin023 | Administrator | Grace Chan | ADM023@mail.sda.edu.my | 01273178108 | 1980-02-25 | Female | 2025-04-06
-ADM024 | admin024 | Administrator | Azman Yusof | ADM024@mail.sda.edu.my | 01773602606 | 1988-08-10 | Male | 2018-09-22
-ADM025 | admin025 | Administrator | Low Siew Ping | ADM025@mail.sda.edu.my | 0183430980 | 1990-01-02 | Female | 2021-08-17
-ADM026 | admin026 | Administrator | Ethan Ng | ADM026@mail.sda.edu.my | 0190812191 | 2001-04-13 | Male | 2022-10-08
-ADM027 | admin027 | Administrator | Kavitha Devi | ADM027@mail.sda.edu.my | 0106998543 | 2001-12-11 | Female | 2023-05-13
+ADM003 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A

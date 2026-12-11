@@ -87,3 +87,7 @@ REC085 | UPDATE | STU001 | Thomas Eddison | Student | ADM007 | 2026-12-09 | dob 
 REC086 | UPDATE | STU001 | Thomas Eddison | Student | ADM007 | 2026-12-09 | gender | Male | Female
 REC087 | UPDATE | STU001 | Thomas Eddison | Student | ADM007 | 2026-12-09 | grade | ADVANCED | BEGINNER
 REC088 | DELETE | STU017 | Nathan Goh | Student | ADM007 | 2026-12-09 | N/A | N/A | N/A
+REC089 | ADD | ADM028 | Vicent | Administrator | MAN002 | 2026-12-11 | N/A | N/A | N/A
+REC090 | ADD | ADM003 | Vicent | Administrator | MAN002 | 2026-12-11 | N/A | N/A | N/A
+REC091 | UPDATE | ADM003 | Vicent | Administrator | MAN002 | 2026-12-11 | phone | 0174521741 | 0174425800
+REC092 | DELETE | ADM003 | Vicent | Administrator | MAN002 | 2026-12-11 | N/A | N/A | N/A
