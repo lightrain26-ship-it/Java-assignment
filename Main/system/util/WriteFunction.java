@@ -13,7 +13,7 @@ public class WriteFunction {
             case "Administrators":
                 return filename.equals(FileMenu.FACILITYOFFICE) || filename.equals(FileMenu.ATTENDANCEOFFICE) || filename.equals(FileMenu.INSTRUCTOR) || filename.equals(FileMenu.STUDENT) || filename.equals(FileMenu.ADMIN) || filename.equals(FileMenu.MANAGER);
             case "Instructors":
-                return filename.equals(FileMenu.SCHEDULE) || filename.equals(FileMenu.ISSUE) ;
+                return filename.equals(FileMenu.SCHEDULE) || filename.equals(FileMenu.ISSUE) || filename.equals(FileMenu.CLASS);
             case "Facilities Officers":
                 return filename.equals(FileMenu.EQUIPMENT) || filename.equals(FileMenu.ISSUE) || filename.equals(FileMenu.ROOMEQUIPMENT);
             case "Attendance Officers":
