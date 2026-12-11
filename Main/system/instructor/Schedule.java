@@ -12,6 +12,8 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import system.attendance_office.Attendance;
+import system.attendance_office.Booking;
 
 
 //Things to validate = room cap input didnt exceed the max cap of room 
@@ -28,9 +30,15 @@ public class Schedule{
     private final int MIN_DURATION = 45;
     private final int MAX_DURATION =150;
     
-   // private ArrayList<Schedule> cs = read; // put it inside or outside mybe
-   // private ArrayList<Attendance> atts = repo;
+    //UPDATE THE CLASS AS WELL DONT FORGETTTTT.. 
     
+    private String scheID;
+    private LocalTime sTime;
+    private LocalTime eTime;
+    private LocalDate date;
+    private ScheStats status;
+    private MAClass classID;
+    private Room room;
     
    
     public Schedule(){}
@@ -234,6 +242,49 @@ public class Schedule{
         return output;
     }
    
+     //this can be use mainly for set a limitaiton when it hits the max
+    //for the initial value only.
+    public int countBookedStudent(List<Booking> list){
+        int count = 0;
+        List<String> students = new ArrayList<>();
+        
+        for(Booking b : list){
+            if(!b.getStatus().equalsIgnoreCase("Confirmed")) {
+                continue;
+            }
+            
+            if(!b.getScheID().equals(scheID)){ //
+                continue;
+            }
+            // In case there's 2 student book and has paid for the class
+            if(students.contains(b.getStudent())){
+                throw new IllegalArgumentException("There is a duplicate student booking the same class");
+            }
+            students.add(b.getStudent());
+            count++;
+        }
+        
+        return count;
+    }
+    
+    public int countStudent(List<Attendance> atdList){
+        int count = 0;
+        List<String> students = new ArrayList<>();
+        
+        for(Attendance a: atdList){
+            if(!a.getSchedule().getID().equals(scheID)){
+                continue;
+            }
+            // In case there's 2 student book and has paid for the class
+            if(students.contains(a.getStudent().getId())){
+                throw new IllegalArgumentException("There is a duplicate student booking the same class");
+            }
+            students.add(a.getStudent().getId());
+            count++;
+        }
+        
+        return count;
+    }
     
     
     public static Schedule findSchedule(String id){

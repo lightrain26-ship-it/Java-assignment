@@ -2,7 +2,6 @@
 package system.instructor;
 
 import system.util.*;
-import system.attendance_office.Booking;
 
 import system.structure.Instructor;
 import java.io.File;
@@ -13,6 +12,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+
 
 public class MAClass {
     public static final String CLASS_PREFIX = "CLS";
@@ -83,30 +83,7 @@ public class MAClass {
     public void setInstructor (Instructor instructor){this.inst = instructor;}
     
     
-    //this can be use mainly for set a limitaiton when it hits the max
-    public int countStudent(){
-        int count = 0;
-        List<String> students = new ArrayList<>();
-        
-        for(Booking b : Booking.loadBooking()){
-            if(!b.getStatus().equals("COMPLETED")) {
-                continue;
-            }
-            
-            if(!b.getClassID().getID().equals(classID)){ //
-                continue;
-            }
-            // In case there's 2 student book and has paid for the class
-            if(students.contains(b.getStudent().getId())){
-                throw new IllegalArgumentException("There is a duplicate student booking the same class");
-            }
-            students.add(b.getStudent().getId());
-            count++;
-        }
-        
-        return count;
-    }
-    
+   
     
     public static List<MAClass> loadClass(){
         File file = new File("data",FileMenu.CLASS);
@@ -115,6 +92,7 @@ public class MAClass {
         List<MAClass> classes = new ArrayList<>();
         try{
             for(String[] c : read){
+             
                 classes.add(new MAClass(c[0], Instructor.findInst(c[1]), c[2], c[3], c[4], Integer.parseInt(c[5]), Room.findRoom(c[6]), 
                         LocalDate.parse(c[7]), LocalDate.parse(c[8]), LocalTime.parse(c[9]), LocalTime.parse(c[10]), 
                         ClassStats.valueOf(c[11]), Double.parseDouble(c[12])));

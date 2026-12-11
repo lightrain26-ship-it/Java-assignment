@@ -1,10 +1,10 @@
 
 package system.instructor;
 
+
 import system.util.*;
 import java.io.File;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,33 +14,19 @@ import java.util.List;
  * @author ASUS
  */
 public class ManageSchedules{
-    
-    private static final LocalTime OPEN = LocalTime.of(14, 0);
-    private static final LocalTime CLOSE = LocalTime.of(21, 0);
-    private static final int SLOT_INTERVAL = 5;      // minutes between possible start times (was slotInterval)
-    private static final int ROOM_BUFFER = 15;       // room turnaround in minutes (was classInterval)
-    private static final int MIN_DURATION = 45;
-    private static final int MAX_DURATION = 150;
-    private static final long MAX_RANGE_DAYS = 366;  // a class can run for at most one year
-    
-    
     private static final String SCHEDULE_PREFIX = "SCH";
     private static final String ROLE = "Instructors";
     
     
     
     private String instID;
-    private MAClass mc;
     private Schedule sche;
     
     public ManageSchedules(String instID){
         this.instID = instID;
     }
     
-    public ManageSchedules(MAClass mc){
-        this.mc = mc;
-    }
-    
+
     public ManageSchedules(Schedule sche){
         this.sche = sche;
     }
@@ -63,7 +49,7 @@ public class ManageSchedules{
             mc.getStatus().toString(), Double.toString(mc.getPrice())
         };
         
-        CRUD.addRecord(ROLE, new File(FileMenu.CLASS), x);
+        CRUD.addRecord(ROLE, new File("data", FileMenu.CLASS), x);
         
        if(generateSchedule(mc, weeks)){
            return ScheError.SUCCESS;
@@ -75,7 +61,7 @@ public class ManageSchedules{
     //no need to generate individual schedule right..?
     private boolean generateSchedule(MAClass mc, int weeks){
         List<String[]> schedules = new ArrayList<>();
-        String scheID = IDGenerator.generateNextID(new File(FileMenu.SCHEDULE), "SCH");
+        String scheID = IDGenerator.generateNextID(new File("data", FileMenu.SCHEDULE), "SCH");
         
         int nextNum = Integer.parseInt(scheID.substring(3));
         
@@ -92,7 +78,7 @@ public class ManageSchedules{
         
         if(!schedules.isEmpty()){
             for(String[] s : schedules){
-                CRUD.addRecord(ROLE, new File(FileMenu.SCHEDULE), s);
+                CRUD.addRecord(ROLE, new File("data",FileMenu.SCHEDULE), s);
                 
             }
             return true;
@@ -199,7 +185,7 @@ public class ManageSchedules{
         
         if(found){
             for(String[] u :updated){
-                CRUD.updateRecord(ROLE, new File(FileMenu.SCHEDULE), u);
+                CRUD.updateRecord(ROLE, new File("data",FileMenu.SCHEDULE), u);
             }
             return ScheError.SUCCESS;
         }
@@ -246,7 +232,7 @@ public class ManageSchedules{
         
         if(found){
             for(String[] u :updated){
-                CRUD.updateRecord(ROLE, new File(FileMenu.SCHEDULE), u);
+                CRUD.updateRecord(ROLE, new File("data", FileMenu.SCHEDULE), u);
             }
             return ScheError.SUCCESS;
         }
@@ -254,13 +240,51 @@ public class ManageSchedules{
         return ScheError.MISSING;
     }
     
-   
-    
-    
-    
     public boolean isFuture(LocalDate date){
         return Schedule.DATENOW.isBefore(date);
     }
-    
+    public ScheError completeSchedule(Schedule sche) {
+        if(sche == null){
+            return ScheError.MISSING;
+        }
+        if(!isFuture(sche.getDate())){ //ensure that the schedule that will be edited is the future class..
+            return ScheError.PAST_SCHE;
+        }
+        if(sche.getStatus() == ScheStats.CANCELLED){
+            return ScheError.CANCELLED_CLASS;
+        }
+        
+        boolean found = false;
+        
+        List<String[]> updated = new ArrayList<>();
+        //updated.add(header);
+        List<Schedule> sc = Schedule.loadSchedule();
+        // only changeing the status
+        for(Schedule s : sc){
+            if(s.getID().equals(sche.getID())){
+                String[] x = {sche.getID(), sche.getClassID().getID(), sche.getDate().toString(),
+                    sche.getStartTime().toString(), sche.getEndTime().toString(), 
+                    sche.getRoom().getID(), ScheStats.COMPLETED.toString()};
+                
+                updated.add(x);
+                
+                found = true;
+            } else{
+                String[] x = {s.getID(), s.getClassID().getID(), s.getDate().toString(),
+                    s.getStartTime().toString(), s.getEndTime().toString(), 
+                    s.getRoom().getID(), s.getStatus().toString()};
+                updated.add(x);
+            }
+        }
+        
+        if(found){
+            for(String[] u :updated){
+                CRUD.updateRecord(ROLE, new File("data", FileMenu.SCHEDULE), u);
+            }
+            return ScheError.SUCCESS;
+        }
+        
+        return ScheError.MISSING;
+    }
     
 }
