@@ -249,7 +249,7 @@ public class Schedule{
         List<String> students = new ArrayList<>();
         
         for(Booking b : list){
-            if(!b.getStatus().equalsIgnoreCase("Confirmed")) {
+            if(!b.getStatus().equalsIgnoreCase("Confirmed")|| !b.getStatus().equalsIgnoreCase("Completed")) {
                 continue;
             }
             
