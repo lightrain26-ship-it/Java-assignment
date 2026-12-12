@@ -53,13 +53,13 @@ public class AtdReport {
     }
         
     private double attRate(int present, int total){ //maybe set inside GUI set the present = calcstupresent();?
-        try{
-            return (double)present / total * 100 ; //late already included with present
-        }catch (ArithmeticException e){
-            System.out.println("zero division detected");
-            return 0;
-        }   
+        if(total == 0){
+           return 0;
+        }
+        
+        return (double)present / total * 100 ; //late already included with present
     }
+    
     public double ScheAttRate(){
         return attRate(present+late, present+absent+late);
     }
